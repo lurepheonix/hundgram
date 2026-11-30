@@ -271,8 +271,8 @@ git; never stg rebase.
 - Release notes are split: upstream notes live in `changelogs/inugram/` (reference
   only), Hundgram notes in `changelogs/hundgram/<INU_BUILD>.md` (what CI posts).
   After every upstream merge, `git mv` any new loose `changelogs/<N>.md` into
-  `changelogs/inugram/` before committing; draft Hundgram notes with the
-  `inugram-prerelease` skill.
+  `changelogs/inugram/` before committing; drafting `changelogs/hundgram/<next>.md`
+  with the `inugram-prerelease` skill is a default step of every upstream merge.
 - `INUGRAM_VERSION` in `src/fork/helpers/update/UpdateHelper.kt` and the 5-arg
   `InuVersion` string (`Hundgram v%1$s ... Inugram v%4$s, %5$s`) are Hundgram-only:
   we track the Inugram base version, upstream doesn't need to. Preserve both

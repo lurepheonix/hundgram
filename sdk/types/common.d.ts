@@ -149,8 +149,10 @@ declare namespace inu {
     apiVersion: number
     /** Current TL layer */
     layer: number
-    /** User's preferred language */
+    /** App language as a lowercase BCP 47 tag, such as `en` or `pt-br`. Empty when unknown */
     language: string
+    /** Candidate tags for the app language, most specific first. `language` is the first */
+    languages: string[]
     /** The manifest header directives, one array entry per repeated key */
     header: Record<string, string[]>
   }
@@ -1048,6 +1050,44 @@ declare namespace inu {
     /** app's clock-style duration text. `seconds` must be a non-negative signed 32-bit integer. */
     function formatDuration(seconds: number): string
 
+    /**
+     * Pick a plural form of `n`, using the app's plural rules for `lang`.
+     *
+     * ```ts
+     * inu.utils.pluralize(n, { one: 'файл', few: 'файла', many: 'файлов', other: 'файла' }, 'ru')
+     * ```
+     */
+    function pluralize<T>(
+      n: number,
+      forms: { zero?: T, one?: T, two?: T, few?: T, many?: T, other: T },
+      lang: string,
+    ): T
+
+    /**
+     * Simple i18n helper that selects the appropriate translations
+     * based on the app's language
+     *
+     * When resolving a language set, we try in order:
+     * - `inu.info().languages`
+     * - their base languages (`pt-br` → `pt`)
+     * - `defaultLang`, if nothing matches
+     *
+     * When a key is missing in the keyset, it is taken from `defaultLang`.
+     *
+     * ```ts
+     * const t = inu.utils.defineLangs({
+     *   en: { title: 'Files', count: (n: number) => `${n} ${inu.utils.pluralize(n, { one: 'file', other: 'files' }, 'en')}` },
+     *   ru: { title: 'Файлы' },
+     * }, 'en')
+     * t.title // 'Files' or 'Файлы'
+     * t.count(3) // 3 files
+     * ```
+     */
+    function defineLangs<L extends Record<string, object>, D extends keyof L & string>(
+      langs: L & { [K in keyof L]: Partial<L[D]> & Record<Exclude<keyof L[K], keyof L[D]>, never> },
+      defaultLang: D,
+    ): Readonly<L[D]>
+
     namespace peers {
       /** get the marked peer id of a peer object */
       function getMarkedPeerId(peer: PeerLikeObject): number
@@ -1368,6 +1408,102 @@ declare namespace inu {
        */
       menu?(): MaybePromise<(ChatHistoryMenuItem | 'separator')[]>
     }): ChatHistory
+
+    /**
+     * Content of a {@link DialogEntry}. Can be either:
+     *
+     * - `{ peer }` - shown as if it's a real chat, and the rest of the data comes from the app's cache
+     * - a custom row defined by the given fields
+     *
+     * @experimental Subject to breaking changes between releases.
+     */
+    type DialogEntryContent
+      = | {
+        /** Marked peer ID */
+        peer: number
+        /**
+         * Whether this chat should appear pinned to the top of the list
+         *
+         * @default false
+         */
+        pinned?: boolean
+      }
+      | {
+        peer?: never
+        title: string
+        /** Message preview line */
+        text?: string
+        /**
+         * Avatar of the row.
+         *
+         * Animated, emoji and sticker icons are currently not supported
+         */
+        icon?: UIIcon
+        /**
+         * Unix time in seconds of "Last updated" for the row,
+         * used for sorting the row in the dialogs list.
+         *
+         * When omitted, the row has no time defined, and is shown at the very bottom
+         */
+        date?: number
+        /**
+         * Number of unread messages in the chat
+         *
+         * @default 0
+         */
+        unreadCount?: number
+        /**
+         * Whether this chat should appear pinned to the top of the list
+         *
+         * @default false
+         */
+        pinned?: boolean
+        /**
+         * Whether this chat should show up as "muted"
+         * @default false
+         */
+        muted?: boolean
+        /**
+         * Whether to show the verification checkmark for the chat
+         * @default false
+         */
+        verified?: boolean
+      }
+
+    /** @experimental Subject to breaking changes between releases. */
+    interface DialogEntry extends Disposable {
+      /** Replace the content of the row */
+      update(content: DialogEntryContent): void
+      /** Remove the row */
+      dispose(): void
+    }
+
+    /**
+     * Add a custom row to the dialogs list
+     *
+     * **Limits: 20 entries per plugin.**
+     *
+     * @throws `not-found` when `account` is not logged in.
+     * @experimental Subject to breaking changes between releases.
+     */
+    function addDialogEntry(options: DialogEntryContent & {
+      /**
+       * Account slot where the row should be shown
+       *
+       * @default every account
+       */
+      account?: number
+      /**
+       * Chat folders ({@link ChatFolder.id}) where the row should be shown
+       *
+       * @default [0]
+       */
+      chatFolders?: number[]
+      /** Click handler for the row */
+      onClick(anchor: UIAnchor): void
+      /** Secondary click (long tap) handler */
+      onSecondaryClick?(anchor: UIAnchor): void
+    }): DialogEntry
 
     /**
      * Displays a stack of peer avatars in place of a bulletin's icon.

@@ -161,6 +161,7 @@ object DrawerHelper {
             }
         }
         sm.setItemSelectorColorProvider { position ->
+            if (position == RecyclerView.NO_POSITION) return@setItemSelectorColorProvider null
             val type = sm.adapter?.getItemViewType(position)
             if (type == DrawerLayoutAdapter.TYPE_ACCOUNT || type == DrawerLayoutAdapter.TYPE_ADD_ACCOUNT) 0 else null
         }
@@ -214,6 +215,10 @@ object DrawerHelper {
             FrameLayout.LayoutParams(dp(DrawerThemeButton.SIZE_DP.toFloat()), dp(DrawerThemeButton.SIZE_DP.toFloat()), Gravity.LEFT or Gravity.BOTTOM),
         )
         applySideMenuBottomPadding(sm)
+        container.setOnApplyWindowInsetsListener { _, insets ->
+            applySideMenuBottomPadding(sm)
+            insets
+        }
 
         val width = minOf(
             dp(320f),
