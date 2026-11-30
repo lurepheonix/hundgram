@@ -28,7 +28,7 @@ index 0000000..0000000 100644
          LocaleInfo currentInfo = null;
          boolean override = false;
  
-@@ -2083,7 +2084,7 @@ public class LocaleController {
+@@ -2098,7 +2099,7 @@ public class LocaleController {
          if (changingConfiguration) {
              return;
          }
