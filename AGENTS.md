@@ -43,8 +43,9 @@ Explicit user instructions override these defaults.
 - Edit stock files in `worktree/`; fork logic belongs in `src/fork`. Never hand-edit
   `patches/*.patch` or `series`.
 - Do not run `git` or `stg` unless explicitly asked. Read-only `stg top` and
-  `stg show` are allowed. Never run `stg export`; the user exports with
-  `pnpm run export`. Authorized stock-history queries run inside `worktree/`.
+  `stg show` are allowed. Never run `stg export` directly; `pnpm run export`
+  runs inside the merge flow (agent-run when the agent implements the merge,
+  user-run otherwise). Authorized stock-history queries run inside `worktree/`.
 - No LSP. Verify Android compilation with `pnpm run build-debug`, sparingly.
 - Never install, launch, or uninstall the app. Builds and read-only device
   operations are allowed; deployment and device testing are the user's call.
@@ -253,11 +254,20 @@ git; never stg rebase.
   "patch does not apply" despite correct position and counts
   (saved-music-play-order v56: the trimmed 7/10 hunk failed, restoring
   the `+`-blank + traversePlaylist anchor to 10/14 fixed it).
-- After merging: `git mv` new loose changelogs into `changelogs/inugram/`, bump
-  `INUGRAM_VERSION`, rerun `pnpm run generate-tl`, resync both worktrees
-  (`setup --force`, `setup --pluginless --force`), and run the relevant checks
-  with numeric dummy credentials (`TG_APP_ID=12345`, `TG_APP_HASH=dummy` —
-  upstream build.gradle `parseInt`s the id).
+- Single commit: resolve the merge, then finish everything before committing —
+  never commit `patches/` mid-merge and export after. In order: resolve conflicts
+  (content decisions; headers best-effort, upstream anchors) → `git mv` new loose
+  changelogs into `changelogs/inugram/`, bump `INUGRAM_VERSION`, draft
+  `changelogs/hundgram/<next>.md` → resync both worktrees (`setup --force`,
+  `setup --pluginless --force`; proves the resolutions apply, restack normalizes)
+  → `pnpm run export` into the still-open merge (canonicalizes `patches/`/`series`
+  from the restacked worktree) → sanity-check the export (symmetric +N/−N across
+  many files is normal stg normalization, not content change; spot-check Hundgram
+  lines and series entries) → `pnpm run generate-tl` and the relevant checks with
+  numeric dummy credentials (`TG_APP_ID=12345`, `TG_APP_HASH=dummy` — upstream
+  build.gradle `parseInt`s the id) → stage and commit once. The pre-commit
+  patches-vs-stack hook must pass without `--no-verify`. If setup's push fails,
+  fix the in-tree resolution and re-run — everything stays pre-commit.
 
 ## Hundgram deltas (kept on top of upstream)
 
