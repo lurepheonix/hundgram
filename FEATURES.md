@@ -40,6 +40,9 @@ its own update channel, pointing at Hundgram releases.)
   - 🐶 an option to (ab)use predictive back to open the drawer
   - 🐶 md3 predictive back closes an open drawer
   - customizable drawer items
+  - 🐶 optional bottom account switcher
+  - 🐶 night mode switch item
+  - 🐶 swiping right on the bottom tabs opens the drawer from any folder
   - 🐶 material 3 styling: pill rows, rounded edge, inline account list, floating theme toggle
 - monet (material you) theme support - *based on [NagramX](https://github.com/risin42/NagramX)*, 🐶 improved. plus a quick switcher in appearance settings (light/dark/amoled/auto)
 - 🐶 classic ui mode for folders bar, shared media tabs, global search, chat elements and screen headers (reverts the >12.6 "liquid glass" look)
@@ -96,6 +99,7 @@ its own update channel, pointing at Hundgram releases.)
 - folder unread counter modes: hide / regular / exclude muted / 🐶 exclude muted non-dms
 - hide "all chats" folder tab
 - move folder tabs to the bottom of the chat list and forward picker
+- suggest adding newly joined channels and groups to a folder, like Telegram Desktop
 - custom title text: Inugram / @username / first name / "Chats" / active folder name
 - 🐶 dialogs fab customization: main + secondary actions, hide-on-scroll, left-side
 - 🐶 "create as supergroup" toggle in group creation
@@ -174,6 +178,7 @@ its own update channel, pointing at Hundgram releases.)
 - "select between messages" (🐶 done right)
 - 🐶 lift 100-message selection cap (forwards/saves/deletes are auto-chunked)
 - 🐶 two-finger swipe over messages to select/deselect them
+- 🐶 long-tap a message that failed to send to select it like any other, so failed messages can be deleted in bulk (tap still opens Retry/Delete)
 - more bulk actions in message selection mode (save, translate, gallery, pin/unpin, no-quote forward)
 - three-dot menu in shared media selection mode (save, gallery, no-quote forward, plugin actions)
 - in-place message translation, with optional web preview translation, original-text appending and on-device source-language auto-detection (hides Translate when already in your language)
@@ -236,7 +241,7 @@ its own update channel, pointing at Hundgram releases.)
 - 🐶 customizable account order
 - 🐶 launcher shortcut that asks which account to open
 - per-account passcodes, hidden accounts, panic code, hidden settings deeplink - *ported from [Nekogram](https://github.com/Nekogram/Nekogram)*
-- 🐶 paranoia mode: pick chats/channels to hide everywhere; all secret chats hidden too; exit by typing a custom code in chat search
+- 🐶 paranoia mode: pick chats/channels to hide everywhere; all secret chats hidden too; exit by typing a custom code in chat search; optionally switch to a chosen account on entry
   - optional whitelist mode: hide everything *except* the picked chats (service notifications stay visible)
   - optionally hide the Inugram settings entirely when enabled
   - optionally disguise as stock Telegram when enabled
@@ -404,6 +409,8 @@ its own update channel, pointing at Hundgram releases.)
 - applying a style over a mixed-span selection smearing one span (e.g. mono) across the whole range
 - photo viewer ui respects litemode blur
 - search-as-list box respects litemode blur
+- voice recorder dust (cancel, delete, trim) respects litemode dust effect; with it off the old red bin animation and a dimmed trimmed waveform are back
+- voice recorder dust follows the theme color instead of hardcoded blues
 - emoji/sticker panel bottom controls use solid backgrounds when Power Saving blur is disabled
 - lazy face detect (only on filters tab)
 - lazy chromecast init in photo viewer
@@ -429,6 +436,7 @@ its own update channel, pointing at Hundgram releases.)
 - stale unread mention pointer after reading mention on another device (mention button jumping to old message)
 - unread mentions counter stuck after reading a mention on another device while someone reacted to it (the message edit stored the mention as read without touching the counter, so the read update that followed was ignored)
 - chat bottom bar button (mute/unmute, join, etc.) ripple always starting slightly left of the center instead of at the touch point
+- photo viewer and sticker editor dropping frames when closed with the back arrow on non-high-end devices (back arrow ripple disabled there)
 - folder pins silently missing when the pinned dialog isn't in the local dialogs cache (now fetched from server)
 - folder tab unread counters slowly drifting to zero (badge disappearing while the list still shows unread chats) as chats got read
 - photo/video gallery performance improvements

@@ -12,15 +12,15 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -1585,6 +1585,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-                                     viewPages[1] = tempPage;
+@@ -1589,6 +1589,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                      filterTabsView.selectTabWithId(viewPages[0].selectedType, 1.0f);
                                      updateCounters(false);
+                                     updateUnreadOnlyBanner(true);
 +                                    inu_updateFolderTitle();
                                      viewPages[0].dialogsAdapter.resume();
                                      viewPages[1].dialogsAdapter.pause();
                                  }
-@@ -3535,7 +3536,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3543,7 +3544,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                  actionBar.setTitle(ssb, statusDrawable);
                  } else {
@@ -29,15 +29,15 @@ index 0000000..0000000 100644
                  }
                  updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
              }
-@@ -3677,6 +3678,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
-                         viewPages[1].setVisibility(View.GONE);
+@@ -3687,6 +3688,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          showScrollbars(true);
                          updateCounters(false);
+                         updateUnreadOnlyBanner(true);
 +                        inu_updateFolderTitle();
                          filterTabsView.stopAnimatingIndicator();
                          checkListLoad(viewPages[0]);
                          viewPages[0].dialogsAdapter.resume();
-@@ -6888,6 +6890,30 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6922,6 +6924,30 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -68,7 +68,7 @@ index 0000000..0000000 100644
      public void inu_setActiveFilter(int filterIndex) {
          if (filterTabsView == null || viewPages == null) return;
          if (filterIndex < 0 || filterIndex >= getMessagesController().getDialogFilters().size()) return;
-@@ -6924,6 +6950,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -6958,6 +6984,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
          }
  
          viewPages[a].dialogsAdapter.setDialogsType(viewPages[a].dialogsType);
@@ -78,7 +78,7 @@ index 0000000..0000000 100644
          viewPages[a].layoutManager.scrollToPositionWithOffset(viewPages[a].dialogsType == DIALOGS_TYPE_DEFAULT && hasHiddenArchive() && viewPages[a].archivePullViewState == ARCHIVE_ITEM_STATE_HIDDEN ? 1 : 0, (int) scrollYOffset);
          checkListLoad(viewPages[a]);
      }
-@@ -7059,6 +7088,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -7093,6 +7122,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
          }
          updateCounters(false);

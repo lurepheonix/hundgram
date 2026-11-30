@@ -35,7 +35,7 @@ index 0000000..0000000 100644
                          playSoundEffect(SoundEffectConstants.CLICK);
                          didClickedImage();
                      } else if (buttonState == 0) {
-@@ -24299,4 +24304,22 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
+@@ -24528,4 +24533,22 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
              blurredPhotoImage.setImageBitmap((Bitmap) null);
          }
      }

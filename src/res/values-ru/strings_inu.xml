@@ -150,6 +150,10 @@
     <string name="InuHideAllChatsTab">Скрыть вкладку «Все чаты»</string>
     <string name="InuFolderTabsAtBottom">Показывать вкладки снизу</string>
     <string name="InuFolderTabsAtBottomInfo">Классическую панель папок можно перенести вниз только с нижними вкладками Material 3 или с отключёнными нижними вкладками.</string>
+    <string name="InuSuggestFolderAfterJoin">Предлагать папку после вступления</string>
+    <string name="InuSuggestFolderAfterJoinInfo">Предлагать добавить в папку каналы и группы, в которые вы вступили.</string>
+    <string name="InuAddChannelToFolderSuggestion">Вы можете добавить канал в папку</string>
+    <string name="InuAddGroupToFolderSuggestion">Вы можете добавить группу в папку</string>
     <string name="InuHideCallActionButton">Скрыть кнопку звонка в заголовке</string>
     <string name="InuDisableProfileScrollSnap">Отключить прилипание прокрутки профиля</string>
     <string name="InuDisableProfileScrollSnapInfo">Не привязывать шапку профиля к фиксированным позициям при прокрутке</string>
@@ -801,6 +805,8 @@
     <string name="InuDrawerMenuReset">Сбросить по умолчанию</string>
     <string name="InuDrawerMenuMiniApps">Мини-приложения</string>
     <string name="InuDrawerMenuDivider">Разделитель</string>
+    <string name="InuDrawerMenuNightMode">Ночной режим</string>
+    <string name="InuDrawerBottomAccounts">Переключатель аккаунтов снизу</string>
     <string name="InuGoToMessage">Перейти к сообщению</string>
     <string name="InuGoToMessagePrompt">ID сообщения</string>
     <string name="InuParanoiaHideFolders">Скрыть папки</string>
@@ -808,6 +814,8 @@
     <string name="InuParanoiaHideStars">Скрыть Telegram Stars</string>
     <string name="InuParanoiaHideGram">Скрыть GRAM</string>
     <string name="InuParanoiaSelectWhitelist">Чаты для показа</string>
+    <string name="InuParanoiaEnterAccount">Аккаунт при входе</string>
+    <string name="InuParanoiaEnterAccountCurrent">Текущий</string>
     <string name="InuParanoiaWhitelist">Режим белого списка</string>
 
     <string name="InuBotSettings">Настройки бота</string>
@@ -1073,9 +1081,12 @@
     <string name="InuPluginObfuscatedInfo">Код этого плагина намеренно обфусцирован. Обфускацию часто используют, чтобы скрыть вредоносное поведение — оставляйте плагин, только если полностью доверяете его источнику.</string>
     <string name="InuPluginMinifiedTitle">Минифицированный код</string>
     <string name="InuPluginMinifiedInfo">Код этого плагина минифицирован, поэтому его сложно проверить. Оставляйте плагин, только если доверяете его источнику.</string>
-    <string name="InuPluginsSafeMode">Безопасный режим</string>
-    <string name="InuPluginsSafeModeShortcut">Закрыть приложение; следующий запуск безопасный</string>
-    <string name="InuPluginsSafeModeForced">В этом сеансе плагины не работают. Перезапустите приложение, чтобы снова их запустить.</string>
+    <string name="InuSafeMode">Безопасный режим</string>
+    <string name="InuSafeModeShortcut">Закрыть приложение; следующий запуск безопасный</string>
+    <string name="InuSafeModeActive">В этом сеансе пользовательские шрифты и наборы иконок отключены. Перезапустите приложение, чтобы снова их включить.</string>
+    <string name="InuSafeModeActivePlugins">В этом сеансе плагины, пользовательские шрифты и наборы иконок отключены. Перезапустите приложение, чтобы снова их включить.</string>
+    <string name="InuSafeModeFroze">При прошлом запуске приложение зависло или упало, поэтому в этом сеансе пользовательские шрифты и наборы иконок отключены. Перезапустите приложение, чтобы снова их включить.</string>
+    <string name="InuSafeModeFrozePlugins">При прошлом запуске приложение зависло или упало, поэтому в этом сеансе плагины, пользовательские шрифты и наборы иконок отключены. Перезапустите приложение, чтобы снова их включить.</string>
     <string name="InuPluginsSafeModeCrashed">В прошлый раз приложение остановилось при запуске плагина, поэтому в этом сеансе плагины не работают.</string>
     <string name="InuPluginsSafeModeHostError">Внутренняя ошибка остановила все плагины в этом сеансе. Перезапустите приложение, чтобы снова их запустить.</string>
     <string name="InuPluginsSafeModeCrashLoop">Приложение дважды подряд упало вскоре после запуска плагинов, поэтому в этом сеансе плагины не работают.</string>

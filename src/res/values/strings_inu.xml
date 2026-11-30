@@ -255,6 +255,10 @@
     <string name="InuHideAllChatsTab">Hide \"All Chats\" tab</string>
     <string name="InuFolderTabsAtBottom">Show tabs at the bottom</string>
     <string name="InuFolderTabsAtBottomInfo">The classic folders bar can only be moved to the bottom with Material 3 bottom tabs or with bottom tabs disabled.</string>
+    <string name="InuSuggestFolderAfterJoin">Suggest a folder after joining</string>
+    <string name="InuSuggestFolderAfterJoinInfo">Offer to add newly joined channels and groups to a folder.</string>
+    <string name="InuAddChannelToFolderSuggestion">You can add the channel to your folder</string>
+    <string name="InuAddGroupToFolderSuggestion">You can add the group to your folder</string>
     <string name="InuCommunityDisplayMode">Communities</string>
     <string name="InuCommunityDisplayModeRegular">Regular</string>
     <string name="InuCommunityDisplayModeLongTap">Open on long tap</string>
@@ -794,6 +798,8 @@
     <string name="InuDrawerMenuReset">Reset to default</string>
     <string name="InuDrawerMenuMiniApps">Mini apps</string>
     <string name="InuDrawerMenuDivider">Divider</string>
+    <string name="InuDrawerMenuNightMode">Night Mode</string>
+    <string name="InuDrawerBottomAccounts">Bottom account switcher</string>
     <string name="InuGoToMessage">Go to message</string>
     <string name="InuGoToMessagePrompt">Message ID</string>
     <string name="InuPrivacySecurity">Privacy &amp; Security</string>
@@ -815,6 +821,8 @@
     <string name="InuParanoiaSelect">Chats to hide</string>
     <string name="InuParanoiaSelectWhitelist">Chats to show</string>
     <string name="InuParanoiaSelectInfo">Secret chats are always hidden. Service notifications stay visible.</string>
+    <string name="InuParanoiaEnterAccount">Account on entry</string>
+    <string name="InuParanoiaEnterAccountCurrent">Current</string>
     <string name="InuParanoiaWhitelist">Whitelist mode</string>
     <string name="InuParanoiaCount">%1$d chats</string>
     <string name="InuParanoiaExitCode">Exit code</string>
@@ -1043,9 +1051,12 @@
     <string name="InuPluginObfuscatedInfo">This plugin\'s code appears to be deliberately obfuscated. Obfuscation is often used to hide malicious behavior — only keep this plugin if you fully trust where it came from.</string>
     <string name="InuPluginMinifiedTitle">Minified code</string>
     <string name="InuPluginMinifiedInfo">This plugin\'s code appears to be minified, so it can\'t be easily reviewed. Only keep this plugin if you trust where it came from.</string>
-    <string name="InuPluginsSafeMode">Safe mode</string>
-    <string name="InuPluginsSafeModeShortcut">Close app, next start is safe mode</string>
-    <string name="InuPluginsSafeModeForced">No plugins are running in this session. Restart the app to run them again.</string>
+    <string name="InuSafeMode">Safe mode</string>
+    <string name="InuSafeModeShortcut">Close app, next start is safe mode</string>
+    <string name="InuSafeModeActive">Custom fonts and icon packs are off in this session. Restart the app to turn them back on.</string>
+    <string name="InuSafeModeActivePlugins">Plugins, custom fonts and icon packs are off in this session. Restart the app to turn them back on.</string>
+    <string name="InuSafeModeFroze">The app froze or crashed on the last start, so custom fonts and icon packs are off in this session. Restart the app to turn them back on.</string>
+    <string name="InuSafeModeFrozePlugins">The app froze or crashed on the last start, so plugins, custom fonts and icon packs are off in this session. Restart the app to turn them back on.</string>
     <string name="InuPluginsSafeModeCrashed">The app stopped last time while a plugin was starting, so no plugins are running in this session.</string>
     <string name="InuPluginsSafeModeHostError">An internal error stopped every plugin in this session. Restart the app to run them again.</string>
     <string name="InuPluginsSafeModeCrashLoop">The app crashed twice in a row soon after plugins started, so no plugins are running in this session.</string>

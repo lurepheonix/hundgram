@@ -255,6 +255,10 @@
     <string name="InuHideAllChatsTab">Приховати вкладку «Усі чати»</string>
     <string name="InuFolderTabsAtBottom">Показувати вкладки внизу</string>
     <string name="InuFolderTabsAtBottomInfo">Класичну панель папок можна перемістити вниз лише з нижніми вкладками Material 3 або з вимкненими нижніми вкладками.</string>
+    <string name="InuSuggestFolderAfterJoin">Пропонувати папку після приєднання</string>
+    <string name="InuSuggestFolderAfterJoinInfo">Пропонувати додати до папки канали й групи, до яких ви приєдналися.</string>
+    <string name="InuAddChannelToFolderSuggestion">Ви можете додати канал до папки</string>
+    <string name="InuAddGroupToFolderSuggestion">Ви можете додати групу до папки</string>
     <string name="InuCommunityDisplayMode">Спільноти</string>
     <string name="InuCommunityDisplayModeRegular">Звичайний</string>
     <string name="InuCommunityDisplayModeLongTap">Відкривати за тривалим дотиком</string>
@@ -775,6 +779,8 @@
     <string name="InuDrawerMenuReset">Скинути за замовчуванням</string>
     <string name="InuDrawerMenuMiniApps">Міні-застосунки</string>
     <string name="InuDrawerMenuDivider">Розділювач</string>
+    <string name="InuDrawerMenuNightMode">Нічний режим</string>
+    <string name="InuDrawerBottomAccounts">Перемикач акаунтів знизу</string>
     <string name="InuGoToMessage">Перейти до повідомлення</string>
     <string name="InuGoToMessagePrompt">ID повідомлення</string>
     <string name="InuPrivacySecurity">Конфіденційність і безпека</string>
@@ -796,6 +802,8 @@
     <string name="InuParanoiaSelect">Чати для приховування</string>
     <string name="InuParanoiaSelectWhitelist">Чати для показу</string>
     <string name="InuParanoiaSelectInfo">Секретні чати завжди приховано. Службові сповіщення залишаються видимими.</string>
+    <string name="InuParanoiaEnterAccount">Акаунт під час входу</string>
+    <string name="InuParanoiaEnterAccountCurrent">Поточний</string>
     <string name="InuParanoiaWhitelist">Режим білого списку</string>
     <string name="InuParanoiaCount">%1$d чатів</string>
     <string name="InuParanoiaExitCode">Код виходу</string>
@@ -1030,9 +1038,12 @@
     <string name="InuPluginObfuscatedInfo">Схоже, код цього плагіна навмисно обфускований. Обфускацію часто використовують, щоб приховати шкідливу поведінку. Залишайте цей плагін лише тоді, коли повністю довіряєте його джерелу.</string>
     <string name="InuPluginMinifiedTitle">Мініфікований код</string>
     <string name="InuPluginMinifiedInfo">Схоже, код цього плагіна мініфікований, тому його важко переглянути. Залишайте плагін лише тоді, коли довіряєте його джерелу.</string>
-    <string name="InuPluginsSafeMode">Безпечний режим</string>
-    <string name="InuPluginsSafeModeShortcut">Закрийте додаток, щоб наступного разу запустити його в безпечному режимі</string>
-    <string name="InuPluginsSafeModeForced">У цій сесії плагіни не запущені. Перезапустіть додаток, щоб запустити їх знову.</string>
+    <string name="InuSafeMode">Безпечний режим</string>
+    <string name="InuSafeModeShortcut">Закрийте додаток, щоб наступного разу запустити його в безпечному режимі</string>
+    <string name="InuSafeModeActive">У цій сесії власні шрифти та набори іконок вимкнено. Перезапустіть додаток, щоб знову їх увімкнути.</string>
+    <string name="InuSafeModeActivePlugins">У цій сесії плагіни, власні шрифти та набори іконок вимкнено. Перезапустіть додаток, щоб знову їх увімкнути.</string>
+    <string name="InuSafeModeFroze">Під час минулого запуску додаток завис або аварійно завершився, тому в цій сесії власні шрифти та набори іконок вимкнено. Перезапустіть додаток, щоб знову їх увімкнути.</string>
+    <string name="InuSafeModeFrozePlugins">Під час минулого запуску додаток завис або аварійно завершився, тому в цій сесії плагіни, власні шрифти та набори іконок вимкнено. Перезапустіть додаток, щоб знову їх увімкнути.</string>
     <string name="InuPluginsSafeModeCrashed">Минулого разу додаток зупинився під час запуску плагіна, тому в цій сесії плагіни не працюють.</string>
     <string name="InuPluginsSafeModeHostError">Внутрішня помилка зупинила всі плагіни в цій сесії. Перезапустіть додаток, щоб запустити їх знову.</string>
     <string name="InuPluginsSafeModeCrashLoop">Додаток двічі поспіль аварійно завершив роботу невдовзі після запуску плагінів, тому в цій сесії плагіни не працюють.</string>
