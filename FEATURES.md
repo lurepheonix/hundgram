@@ -41,8 +41,10 @@ its own update channel, pointing at Hundgram releases.)
   - 🐶 md3 predictive back closes an open drawer
   - customizable drawer items
   - 🐶 optional bottom account switcher
+    - 🐶 items stacked at the bottom, next to the account switcher
+      - 🐶 floating drawer: a rounded card as tall as its content
   - 🐶 night mode switch item
-  - 🐶 swiping right on the bottom tabs opens the drawer from any folder
+  - 🐶 swiping right on the bottom tabs opens the drawer from any tab or folder
   - 🐶 material 3 styling: pill rows, rounded edge, inline account list, floating theme toggle
 - monet (material you) theme support - *based on [NagramX](https://github.com/risin42/NagramX)*, 🐶 improved. plus a quick switcher in appearance settings (light/dark/amoled/auto)
 - 🐶 classic ui mode for folders bar, shared media tabs, global search, chat elements and screen headers (reverts the >12.6 "liquid glass" look)
@@ -89,7 +91,7 @@ its own update channel, pointing at Hundgram releases.)
 
 ## dialogs list / main page
 
-- bottom tabs: 🐶 compact mode, hide contacts tab, hide bar entirely, hide on scroll
+- bottom tabs: 🐶 compact mode, reorder and pick tabs (news, contacts, calls, settings, profile), hide bar entirely, hide on scroll
 - bottom tabs: material design 3 style with a pill indicator behind the selected icon, or 🐶 sleek style (mutually exclusive)
 - double-tap account tab to switch to next account
 - long-tap "chats" tab to pick folder from menu

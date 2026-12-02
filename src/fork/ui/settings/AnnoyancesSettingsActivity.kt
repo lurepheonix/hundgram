@@ -10,7 +10,6 @@ import org.telegram.messenger.MessagesController
 import org.telegram.messenger.NotificationCenter
 import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
-import org.telegram.ui.Cells.NotificationsCheckCell
 import org.telegram.ui.Cells.TextCheckCell
 import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Components.HintsController
@@ -225,26 +224,26 @@ class AnnoyancesSettingsActivity : SettingsPageActivity() {
         when (item.id) {
             TOGGLE_HIDE_STORIES -> {
                 val new = InuConfig.HIDE_STORIES.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
                 postNotificationForAllAccounts(NotificationCenter.storiesUpdated)
                 listView.adapter.update(true)
             }
 
             TOGGLE_SHOW_STORIES_IN_ARCHIVE -> {
                 val new = InuConfig.SHOW_STORIES_IN_ARCHIVE.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
                 postNotificationForAllAccounts(NotificationCenter.storiesUpdated)
             }
 
             TOGGLE_SHOW_OWN_STORIES -> {
                 val new = InuConfig.SHOW_OWN_STORIES.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
                 postNotificationForAllAccounts(NotificationCenter.storiesUpdated)
             }
 
             TOGGLE_SHOW_AVATAR_RINGS -> {
                 val new = InuConfig.SHOW_AVATAR_RINGS.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
                 postNotificationForAllAccounts(NotificationCenter.storiesUpdated)
             }
 
@@ -260,7 +259,7 @@ class AnnoyancesSettingsActivity : SettingsPageActivity() {
 
             TOGGLE_DISABLE_OVERSCROLL_STORY -> {
                 val new = InuConfig.DISABLE_OVERSCROLL_STORY.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             TOGGLE_DISABLE_SENSITIVE -> {
@@ -301,27 +300,27 @@ class AnnoyancesSettingsActivity : SettingsPageActivity() {
 
             TOGGLE_DISABLE_MOTION_PHOTOS -> {
                 val new = InuConfig.DISABLE_MOTION_PHOTOS.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             TOGGLE_DISABLE_INTRO_STICKER -> {
                 val new = InuConfig.DISABLE_INTRO_STICKER.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             TOGGLE_DISABLE_VOLUME_PLAY_VIDEO -> {
                 val new = InuConfig.DISABLE_VOLUME_PLAY_VIDEO.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             TOGGLE_DISABLE_QUICK_SHARE -> {
                 val new = InuConfig.DISABLE_QUICK_SHARE.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             TOGGLE_DISABLE_PROFILE_MUSIC_AUTOPLAY -> {
                 val new = InuConfig.DISABLE_PROFILE_MUSIC_AUTOPLAY.toggle()
-                (view as? NotificationsCheckCell)?.isChecked = new
+                (view as? SettingButtonCell)?.isChecked = new
             }
 
             BUTTON_CLEAR_HINTS -> {
