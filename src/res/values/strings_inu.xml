@@ -108,7 +108,6 @@
     <string name="InuAttachCameraMirrorFrontInfo">Horizontally flip the front camera preview and the captured photo or video</string>
     <string name="InuAttachCameraMirrorFrontSeeAlso">This only affects photos and videos. **Also mirror round videos?**</string>
     <string name="InuRoundRecorderCamera2Settings">Camera2 settings</string>
-    <string name="InuRoundRecorderCameraApi">Round recorder uses %1$s API. **Switch to %2$s >**</string>
     <string name="InuShowAllRecentStickers">Show all recent stickers</string>
     <string name="InuHideKeyboardOnScroll">Hide keyboard on scroll</string>
     <string name="InuDisablePullToNext">Disable pull to next channel</string>
@@ -224,6 +223,7 @@
     <string name="InuProfilePreferMediaTab">Prefer \"Media\" tab</string>
     <string name="InuProfilePreferMediaTabInfo">…over Gifts and Posts tabs</string>
     <string name="InuShowProfileGiftButton">Show \"Gift\" action button</string>
+    <string name="InuHideProfileBalance">Hide wallet balance</string>
     <string name="InuDisableMotionPhotos">Disable motion photos</string>
     <string name="InuDisableMotionPhotosInfo">Don\'t detect or render motion photos, in picker and in messages</string>
     <string name="InuDisableVolumePlayVideo">Disable volume keys playing videos</string>

@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4819,6 +4819,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -4894,6 +4894,9 @@ public class ChatActivity extends BaseFragment implements
                  if (quickShareSelectorOverlay != null && quickShareSelectorOverlay.isActive()) {
                      return false;
                  }
@@ -21,7 +21,7 @@ index 0000000..0000000 100644
                  boolean result = super.onInterceptTouchEvent(e);
                  if (actionBar.isActionModeShowed() || isReport()) {
                      inu_swipeDisabledForCurrentTouch = true;
-@@ -5220,6 +5223,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -5295,6 +5298,9 @@ public class ChatActivity extends BaseFragment implements
  
              @Override
              public boolean onTouchEvent(MotionEvent e) {
@@ -31,7 +31,7 @@ index 0000000..0000000 100644
                  textSelectionHelper.checkSelectionCancel(e);
                  if (e.getAction() == MotionEvent.ACTION_DOWN) {
                      scrollByTouch = true;
-@@ -38229,7 +38235,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -38780,7 +38786,7 @@ public class ChatActivity extends BaseFragment implements
          if (animatorSearchResultAsListVisibility.getValue()) {
              return false;
          }
@@ -40,7 +40,7 @@ index 0000000..0000000 100644
              && (quickShareSelectorOverlay == null || !quickShareSelectorOverlay.isActive());
      }
  
-@@ -38244,7 +38250,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -38795,7 +38801,7 @@ public class ChatActivity extends BaseFragment implements
          if (animatorSearchResultAsListVisibility.getValue()) {
              return false;
          }
@@ -49,8 +49,8 @@ index 0000000..0000000 100644
              && (quickShareSelectorOverlay == null || !quickShareSelectorOverlay.isActive());
      }
  
-@@ -45658,6 +45664,23 @@ public class ChatActivity extends BaseFragment implements
-         ).setDuration(8000).show(true);
+@@ -46242,6 +46248,23 @@ public class ChatActivity extends BaseFragment implements
+         return span instanceof URLSpanUserMention ? "@" : span instanceof URLSpan && !(span instanceof FormattedDateSpan) ? ((URLSpan) span).getURL() : null;
      }
  
 +    private boolean scrimOptionsShown;
@@ -71,9 +71,9 @@ index 0000000..0000000 100644
 +    }
 +
      public void didLongPressLink(ChatMessageCell cell, MessageObject messageObject, CharacterStyle span, String str) {
-         final ItemOptions options = ItemOptions.makeOptions(ChatActivity.this, cell, true);
-         final ScrimOptions dialog = new ScrimOptions(getContext(), themeDelegate);
-@@ -45809,7 +45832,7 @@ public class ChatActivity extends BaseFragment implements
+         // An open from this menu is the tap's open_link / open_iv, under the same guard and hold.
+         final Runnable feed = () -> { if (messageMetricsView != null) messageMetricsView.feedLink(messageObject, feedUrl(span)); };
+@@ -46402,7 +46425,7 @@ public class ChatActivity extends BaseFragment implements
          } else {
              dialog.setScrim(cell, span, null);
          }
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
      }
  
      public void didLongPressFormattedDate(ChatMessageCell cell, CharacterStyle span, String originalText, TLRPC.TL_messageEntityFormattedDate entity) {
-@@ -45889,7 +45912,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46482,7 +46505,7 @@ public class ChatActivity extends BaseFragment implements
  
          dialog.setItemOptions(options);
          dialog.setScrim(cell, span, s);
@@ -91,7 +91,7 @@ index 0000000..0000000 100644
      }
  
  
-@@ -45986,7 +46009,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46579,7 +46602,7 @@ public class ChatActivity extends BaseFragment implements
  
              dialog.setItemOptions(options);
              dialog.setScrim(cell, link, null);
@@ -100,7 +100,7 @@ index 0000000..0000000 100644
          }), null, null, 0, getMessagesController().webFileDatacenterId, ConnectionsManager.ConnectionTypeGeneric, true);
          progress.onCancel(() -> getConnectionsManager().cancelRequest(reqId, true));
          progress.init();
-@@ -46039,7 +46062,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46632,7 +46655,7 @@ public class ChatActivity extends BaseFragment implements
  
              dialog.setItemOptions(options);
              dialog.setScrim(cell, link, null);
@@ -109,7 +109,7 @@ index 0000000..0000000 100644
          };
          if (true || BuildVars.DEBUG_PRIVATE_VERSION) {
              TL_account.checkUsername req2 = new TL_account.checkUsername();
-@@ -46272,7 +46295,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -46865,7 +46888,7 @@ public class ChatActivity extends BaseFragment implements
              } else {
                  dialog.setScrim(cell, link, null);
              }

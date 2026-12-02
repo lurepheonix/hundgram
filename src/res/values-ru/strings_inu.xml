@@ -161,6 +161,7 @@
     <string name="InuProfilePreferMediaTab">Открывать вкладку «Медиа»</string>
     <string name="InuProfilePreferMediaTabInfo">…вместо вкладок «Подарки» и «Истории»</string>
     <string name="InuShowProfileGiftButton">Показывать кнопку «Подарок»</string>
+    <string name="InuHideProfileBalance">Скрывать баланс кошелька</string>
     <string name="InuDisableMotionPhotos">Отключить живые фото</string>
     <string name="InuDisableMotionPhotosInfo">Не определять и не показывать живые фото ни в выборщике, ни в сообщениях</string>
     <string name="InuChatAlwaysShowDown">Всегда показывать кнопку «вниз»</string>
@@ -747,7 +748,6 @@
     <string name="InuAttachCameraMirrorFrontInfo">Горизонтально отражает превью фронтальной камеры и снятое фото или видео</string>
     <string name="InuAttachCameraMirrorFrontSeeAlso">Действует только на фото и видео. **Отзеркаливать и кружочки?**</string>
     <string name="InuRoundRecorderCamera2Settings">Настройки Camera2</string>
-    <string name="InuRoundRecorderCameraApi">Запись кружочков использует %1$s API. **Переключиться на %2$s >**</string>
     <string name="InuHideBottomBarNonJoinedGroups">В группах без участия</string>
     <string name="InuTextSpoilerMode">Стиль текстового спойлера</string>
     <string name="InuTextSpoilerModeDefault">Telegram</string>

@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraVie
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/camera/CameraView.java
-@@ -80,6 +80,9 @@ import org.telegram.ui.Components.InstantCameraView;
+@@ -79,6 +79,9 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
  import org.telegram.ui.Components.LayoutHelper;
  import org.telegram.ui.Stories.LivePlayer;
  
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
  import java.io.File;
  import java.io.IOException;
  import java.lang.ref.WeakReference;
-@@ -1759,7 +1762,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
+@@ -1757,7 +1760,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                  GLES20.glUniformMatrix4fv(oppositeCameraMatrixHandle, 1, false, cameraMatrix[1 - i], 0);
  
                  GLES20.glUniformMatrix4fv(textureMatrixHandle, 1, false, mSTMatrix[i], 0);
@@ -35,7 +35,7 @@ index 0000000..0000000 100644
                  Size size = previewSize[i];
                  if (size != null && currentSession[i] != null) {
                      int angle = currentSession[i].getWorldAngle();
-@@ -1863,7 +1870,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
+@@ -1861,7 +1868,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                      GLES20.glUniformMatrix4fv(blurCameraMatrixHandle, 1, false, cameraMatrix[0], 0);
  
                      GLES20.glUniformMatrix4fv(blurTextureMatrixHandle, 1, false, mSTMatrix[0], 0);
@@ -48,7 +48,7 @@ index 0000000..0000000 100644
  
                      GLES20.glUniform2f(blurPixelHandle, pixelW, pixelH);
  
-@@ -2784,7 +2795,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
+@@ -2779,7 +2790,11 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
                  GLES20.glEnableVertexAttribArray(positionHandle);
                  GLES20.glVertexAttribPointer(textureHandle, 2, GLES20.GL_FLOAT, false, 8, textureBuffer);
                  GLES20.glEnableVertexAttribArray(textureHandle);

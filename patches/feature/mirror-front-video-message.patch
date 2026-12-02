@@ -4,42 +4,43 @@ Date: Sat, 10 Oct 2026 05:23:09 +0400
 Subject: feature: mirror front video message preview and file behind toggle
 
 ---
- .../telegram/ui/Components/InstantCameraView.java  | 12 ++++++++++--
+ .../telegram/ui/Components/InstantCameraView2.java |  6 ++++++
  .../recorder/round/RoundVideoCameraController.java |  8 +++++++-
  .../recorder/round/RoundVideoGlProcessor.java      |  9 +++++++++
  .../recorder/round/RoundVideoOverlayRenderer.java  | 14 ++++++++++++--
- 4 files changed, 38 insertions(+), 5 deletions(-)
+ 4 files changed, 34 insertions(+), 3 deletions(-)
 
-diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 index 0000000..0000000 100644
---- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-+++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView.java
-@@ -1901,7 +1901,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
-             GLES20.glEnableVertexAttribArray(textureHandle);
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
+@@ -784,6 +784,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+             }
+             updateButtons();
+             inu_syncZoomSlider();
++            inu_updatePreviewMirror(cameraCapabilities.getActiveFacing());
+         }
  
-             GLES20.glUniformMatrix4fv(textureMatrixHandle, 1, false, mSTMatrix, 0);
--            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
-+            float[] inu_vertexMatrix = mMVPMatrix;
-+            if (RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
-+                inu_vertexMatrix = RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
-+            }
-+            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, inu_vertexMatrix, 0);
+         @Override
+@@ -794,6 +795,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+         @Override
+         public void onCameraSwitchCompleted(@NonNull RoundVideoSession.CameraFacing facing) {
+             cameraFlipSessionReady = true;
++            inu_updatePreviewMirror(facing);
+             FileLog.d("RoundVideo camera flip session ready: facing=" + facing
+                     + ", elapsedMs=" + getCameraFlipElapsedMs());
+             maybeFinishCameraFlip();
+@@ -1149,6 +1151,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+         inu_zoomSlider.setZoom(RoundRecorderHelper.zoomProgressToT(zoomProgress, inu_getMaximumZoomRatio()), false);
+     }
  
-             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
- 
-@@ -2704,7 +2708,11 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
-             GLES20.glEnableVertexAttribArray(positionHandle);
-             GLES20.glVertexAttribPointer(textureHandle, 2, GLES20.GL_FLOAT, false, 8, textureBuffer);
-             GLES20.glEnableVertexAttribArray(textureHandle);
--            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, mMVPMatrix, 0);
-+            float[] inu_vertexMatrix = mMVPMatrix;
-+            if (RoundRecorderHelper.shouldMirrorFront(isFrontface)) {
-+                inu_vertexMatrix = RoundRecorderHelper.mirroredVertexMatrix(mMVPMatrix);
-+            }
-+            GLES20.glUniformMatrix4fv(vertexMatrixHandle, 1, false, inu_vertexMatrix, 0);
- 
-             GLES20.glUniform2f(resolutionHandle, videoWidth, videoHeight);
- 
++    private void inu_updatePreviewMirror(RoundVideoSession.CameraFacing facing) {
++        textureView.setScaleX(RoundRecorderHelper.shouldMirrorFront(facing == RoundVideoSession.CameraFacing.FRONT) ? -1f : 1f);
++    }
++
+     private void animateZoomReset() {
+         if (session == null) return;
+         if (zoomResetAnimator != null) zoomResetAnimator.cancel();
 diff --git a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java b/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/utils/recorder/round/RoundVideoCameraController.java

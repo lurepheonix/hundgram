@@ -108,7 +108,6 @@
     <string name="InuAttachCameraMirrorFrontInfo">Горизонтально віддзеркалює прев\'ю фронтальної камери та зняте фото або відео</string>
     <string name="InuAttachCameraMirrorFrontSeeAlso">Стосується лише фото та відео. **Віддзеркалювати й відеоповідомлення?**</string>
     <string name="InuRoundRecorderCamera2Settings">Налаштування Camera2</string>
-    <string name="InuRoundRecorderCameraApi">Запис відеоповідомлень використовує %1$s API. **Перемкнути на %2$s >**</string>
     <string name="InuShowAllRecentStickers">Показувати всі нещодавні наліпки</string>
     <string name="InuHideKeyboardOnScroll">Ховати клавіатуру під час прокручування</string>
     <string name="InuDisablePullToNext">Вимкнути потягування до наступного каналу</string>
@@ -224,6 +223,7 @@
     <string name="InuProfilePreferMediaTab">Відкривати першою вкладку «Медіа»</string>
     <string name="InuProfilePreferMediaTabInfo">…замість вкладок «Подарунки» та «Дописи»</string>
     <string name="InuShowProfileGiftButton">Показувати кнопку «Подарунок»</string>
+    <string name="InuHideProfileBalance">Приховувати баланс гаманця</string>
     <string name="InuDisableMotionPhotos">Вимкнути фото з рухом (Motion Photos)</string>
     <string name="InuDisableMotionPhotosInfo">Не рендерити живі фотографії у галереї та повідомленнях</string>
     <string name="InuDisableVolumePlayVideo">Вимкнути відтворення відео кнопками гучності</string>

@@ -108,7 +108,6 @@
     <string name="InuAttachCameraMirrorFrontInfo">Ön kamera önizlemesini ve çekilen fotoğraf veya videoyu yatay olarak çevirir</string>
     <string name="InuAttachCameraMirrorFrontSeeAlso">Yalnızca fotoğraf ve videoları etkiler. **Video mesajları da yansıtılsın mı?**</string>
     <string name="InuRoundRecorderCamera2Settings">Camera2 ayarları</string>
-    <string name="InuRoundRecorderCameraApi">Yuvarlak kaydedici %1$s API\'sini kullanıyor. **%2$s API\'sine geç >**</string>
     <string name="InuShowAllRecentStickers">Tüm son çıkartmaları göster</string>
     <string name="InuHideKeyboardOnScroll">Kaydırırken klavyeyi gizle</string>
     <string name="InuDisablePullToNext">Sonraki kanala geçmek için çekmeyi devre dışı bırak</string>
@@ -225,6 +224,7 @@
     <string name="InuProfilePreferMediaTab">\"Medya\" sekmesini tercih et</string>
     <string name="InuProfilePreferMediaTabInfo">…Hediyeler ve Gönderiler sekmeleri yerine</string>
     <string name="InuShowProfileGiftButton">\"Hediye\" eylem düğmesini göster</string>
+    <string name="InuHideProfileBalance">Cüzdan bakiyesini gizle</string>
     <string name="InuDisableMotionPhotos">Hareketli fotoğrafları devre dışı bırak</string>
     <string name="InuDisableMotionPhotosInfo">Seçicide ve mesajlarda hareketli fotoğrafları algılamaz veya oynatmaz</string>
     <string name="InuDisableVolumePlayVideo">Ses tuşlarının videoları oynatmasını devre dışı bırak</string>
