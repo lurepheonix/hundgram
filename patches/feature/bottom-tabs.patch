@@ -8,13 +8,13 @@ Subject: bottom tabs tweaks: compact mode, custom tab order and set, hiding it c
  .../ui/Components/BulletinFactory.java        |   9 +
  .../ui/Components/glass/GlassTabView.java     |  35 +++-
  .../org/telegram/ui/ContactsActivity.java     |   5 +-
- .../java/org/telegram/ui/DialogsActivity.java |  19 +-
+ .../java/org/telegram/ui/DialogsActivity.java |  20 +-
  .../org/telegram/ui/MainTabsActivity.java     | 177 ++++++++++++------
  .../java/org/telegram/ui/ProfileActivity.java |   5 +-
  .../org/telegram/ui/SettingsActivity.java     |   4 +-
  .../java/org/telegram/ui/TopicsFragment.java  |   9 +-
  .../org/telegram/ui/ViewPagerActivity.java    |   4 +-
- 10 files changed, 195 insertions(+), 79 deletions(-)
+ 10 files changed, 196 insertions(+), 79 deletions(-)
 
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 index 0000000..0000000 100644
@@ -210,7 +210,15 @@ index 0000000..0000000 100644
          selectedDialogs.clear();
  
          maximumVelocity = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
-@@ -14089,8 +14096,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14010,6 +14017,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         io.add(R.drawable.msg_calls, getString(R.string.Calls), () -> {
+             presentFragment(new CallLogActivity());
+         });
++        MainTabsHelper.addNewsOption(io, this);
+         io.addGap();
+         final boolean inu_needNewMessage = !DialogsFabHelper.hasNewMessage();
+         io.addIf(!inu_needNewMessage, R.drawable.outline_groups_24, getString(R.string.NewGroup), () -> {
+@@ -14089,8 +14097,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              }
          }
  
@@ -221,7 +229,7 @@ index 0000000..0000000 100644
      }
  
      @Override
-@@ -14477,8 +14486,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14477,8 +14487,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          if (BitwiseUtils.hasFlag(flags, GlassEngine.FLAG_INVALIDATED_POSITIONS)) {
              final int additionalList = dp(48);

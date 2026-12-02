@@ -23,6 +23,7 @@ import org.telegram.ui.Components.ItemOptions
 import org.telegram.ui.DialogsActivity
 import org.telegram.ui.LaunchActivity
 import org.telegram.ui.MainTabsActivity
+import org.telegram.ui.NewsActivity
 import desu.inugram.helpers.icons.ScaledIconDrawable
 import desu.inugram.helpers.security.PasscodeHelper
 import desu.inugram.helpers.theme.M3MainTabsHelper
@@ -137,6 +138,21 @@ object MainTabsHelper {
     @JvmStatic
     val tabWidth: Int
         get() = if (isCompact) TAB_WIDTH_COMPACT else TAB_WIDTH
+
+    /** News exists for this account but no bottom tab leads to it (tabs hidden or custom layout without it). */
+    @JvmStatic
+    fun isNewsHidden(account: Int): Boolean =
+        MessagesController.getInstance(account).newsFeedAllowed() &&
+            (isHidden || MainTabsActivity.INDEX_NEWS !in getTabs(account))
+
+    /** Fallback row for the Dialogs top popup when [isNewsHidden]: News would otherwise be unreachable. */
+    @JvmStatic
+    fun addNewsOption(io: ItemOptions, instance: DialogsActivity) {
+        if (!isNewsHidden(instance.currentAccount)) return
+        io.add(R.drawable.msg_channel, getString(R.string.NewsTitle)) {
+            instance.presentFragment(NewsActivity())
+        }
+    }
 
     @JvmStatic
     fun getTabsViewWidth(tabsCount: Int): Int =
