@@ -5,7 +5,7 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
 
 ---
  .gitmodules                                   |   3 +
- TMessagesProj/build.gradle                    | 236 ++++++++++++------
+ TMessagesProj/build.gradle                    | 227 ++++++++++++------
  TMessagesProj/google-services.json            |  76 +-----
  TMessagesProj/jni/CMakeLists.txt              |   4 +
  TMessagesProj/jni/exports.map                 |   1 +
@@ -15,17 +15,17 @@ Subject: build support stuff for fork-specific code: - added kotlin - bumped min
  .../telegram/tgnet/ConnectionsManager.java    |   2 +-
  .../org/telegram/ui/PaymentFormActivity.java  |  28 +--
  .../org/telegram/ui/SettingsActivity.java     |  24 +-
- TMessagesProj_App/build.gradle                | 215 +++++++++++-----
+ TMessagesProj_App/build.gradle                | 215 +++++++++++------
  TMessagesProj_App/google-services.json        |  76 +-----
  TMessagesProj_App/jni/CMakeLists.txt          |  10 +
  TMessagesProj_App/jni/lsplant                 |   1 +
  TMessagesProj_AppTests/build.gradle           |   4 +-
- build.gradle                                  |  27 +-
- .../telegram/plugin/TelegramBuildAppPlugin.kt |  15 +-
+ build.gradle                                  |  27 ++-
+ .../telegram/plugin/TelegramBuildAppPlugin.kt |  11 +-
  .../org/telegram/tasks/TelegramStringsTask.kt |   2 +-
- gradle.properties                             |   4 +-
+ gradle.properties                             |   3 +-
  settings.gradle                               |   5 +-
- 21 files changed, 440 insertions(+), 327 deletions(-)
+ 21 files changed, 427 insertions(+), 326 deletions(-)
  create mode 100644 TMessagesProj_App/jni/CMakeLists.txt
  create mode 160000 TMessagesProj_App/jni/lsplant
 
@@ -33,10 +33,10 @@ diff --git a/.gitmodules b/.gitmodules
 index 0000000..0000000 100644
 --- a/.gitmodules
 +++ b/.gitmodules
-@@ -81,3 +81,6 @@
- [submodule "TMessagesProj/jni/third_party/sqlite"]
- 	path = TMessagesProj/jni/third_party/sqlite
- 	url = https://github.com/sqlite/sqlite.git
+@@ -84,3 +84,6 @@
+ [submodule "TMessagesProj/jni/mtproto-engine"]
+ 	path = TMessagesProj/jni/mtproto-engine
+ 	url = https://github.com/TelegramMessenger/mtproto-engine.git
 +[submodule "TMessagesProj_App/jni/lsplant"]
 +	path = TMessagesProj_App/jni/lsplant
 +	url = https://github.com/LSPosed/LSPlant.git
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
      implementation 'com.google.mlkit:language-id:17.0.6'
      implementation 'com.android.billingclient:billing:8.0.0'
      implementation 'com.google.code.gson:gson:2.11.0'
-@@ -116,22 +117,106 @@ dependencies {
+@@ -116,22 +117,101 @@ dependencies {
      api project(':TMessagesProj_Modules:jlatexmath')
      api project(':TMessagesProj_Modules:webrtc')
  
@@ -80,11 +80,6 @@ index 0000000..0000000 100644
 +}
  
 -    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
-+def tgAppId = System.getenv('TG_APP_ID')
-+def tgAppHash = System.getenv('TG_APP_HASH')
-+if (!tgAppId?.trim() || !tgAppHash?.trim()) {
-+    throw new GradleException("TG_APP_ID and TG_APP_HASH env vars are required (no defaults). Export them locally or set CI secrets.")
-+}
 +def inuSourceDir = file('src/inu/kotlin')
 +def inuGeneratedSources = layout.buildDirectory.dir('generated/inu/kotlin')
 +def inuSources = fileTree(inuSourceDir) {
@@ -93,7 +88,7 @@ index 0000000..0000000 100644
 +        exclude '**/helpers/plugins/**', '**/ui/settings/Plugin*.kt',
 +            '**/ui/settings/GrantPresentations.kt'
 +    }
-+}
+ }
 +def inuPluginless = rootProject.ext.inuPluginless
 +def preprocessInuSources = tasks.register('preprocessInuSources') {
 +    inputs.files(inuSources).withPathSensitivity(PathSensitivity.RELATIVE)
@@ -143,11 +138,11 @@ index 0000000..0000000 100644
 +            target.setText(contents, 'UTF-8')
 +        }
 +    }
- }
- 
++}
++
 +// the prebuilt sqlite is compiled with hidden visibility; plugins link against stock's copy
 +def inuSqliteDir = layout.buildDirectory.dir('inuSqlite').get().asFile
-+
+ 
  android {
      compileSdk 36
      buildToolsVersion '36.0.0'
@@ -169,7 +164,7 @@ index 0000000..0000000 100644
          }
      }
  
-@@ -148,22 +233,29 @@ android {
+@@ -148,22 +228,29 @@ android {
      compileOptions {
          sourceCompatibility JavaVersion.VERSION_17
          targetCompatibility JavaVersion.VERSION_17
@@ -206,15 +201,19 @@ index 0000000..0000000 100644
              }
          }
      }
-@@ -174,64 +266,17 @@ android {
+@@ -174,64 +261,15 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
 -            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + APP_VERSION_NAME + "\""
 -            buildConfigField "String", "BETA_URL", "\"" + getProps("BETA_PRIVATE_URL") + "\""
--            buildConfigField "boolean", "DEBUG_VERSION", "true"
--            buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "true"
--            buildConfigField "boolean", "BUNDLE", "false"
++            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
++            buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
++            buildConfigField "String", "INU_BUILD_TYPE", "\"" + (System.getenv('INU_BUILD_TYPE') ?: 'debug') + "\""
++            buildConfigField "int", "STOCK_VERSION_CODE", String.valueOf(rootProject.ext.stockVerCode)
+             buildConfigField "boolean", "DEBUG_VERSION", "true"
+             buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "true"
+             buildConfigField "boolean", "BUNDLE", "false"
 -            buildConfigField "int", "VERSION_NUM", "0"
 -        }
 -
@@ -251,13 +250,9 @@ index 0000000..0000000 100644
 -            ndk.debugSymbolLevel = 'FULL'
 -            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + APP_VERSION_NAME + "\""
 -            buildConfigField "String", "BETA_URL", "\"" + getProps("BETA_HARDCORE_URL") + "\""
-+            buildConfigField "String", "BUILD_VERSION_STRING", "\"" + rootProject.ext.verName + "\""
-+            buildConfigField "String", "BUILD_DATE", "\"" + rootProject.ext.buildDate + "\""
-+            buildConfigField "String", "INU_BUILD_TYPE", "\"" + (System.getenv('INU_BUILD_TYPE') ?: 'debug') + "\""
-+            buildConfigField "int", "STOCK_VERSION_CODE", String.valueOf(rootProject.ext.stockVerCode)
-             buildConfigField "boolean", "DEBUG_VERSION", "true"
-             buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "true"
-             buildConfigField "boolean", "BUNDLE", "false"
+-            buildConfigField "boolean", "DEBUG_VERSION", "true"
+-            buildConfigField "boolean", "DEBUG_PRIVATE_VERSION", "true"
+-            buildConfigField "boolean", "BUNDLE", "false"
 -            buildConfigField "int", "VERSION_NUM", "5"
 -        }
 -
@@ -274,12 +269,10 @@ index 0000000..0000000 100644
 -            buildConfigField "int", "VERSION_NUM", "6"
 +            buildConfigField "String", "UPDATE_CHANNEL_USERNAME", "\"" + (System.getenv('UPDATE_CHANNEL_USERNAME') ?: 'HundgramCI') + "\""
 +            buildConfigField "long", "UPDATE_CHANNEL_ID", (System.getenv('UPDATE_CHANNEL_ID') ?: '4437164616L')
-+            buildConfigField "int", "TG_APP_ID", String.valueOf(Integer.parseInt(tgAppId))
-+            buildConfigField "String", "TG_APP_HASH", "\"" + tgAppHash + "\""
          }
  
          release {
-@@ -239,12 +284,17 @@ android {
+@@ -239,12 +277,15 @@ android {
              shrinkResources false
              multiDexEnabled true
              ndk.debugSymbolLevel = 'FULL'
@@ -295,12 +288,10 @@ index 0000000..0000000 100644
 -            buildConfigField "int", "VERSION_NUM", "7"
 +            buildConfigField "String", "UPDATE_CHANNEL_USERNAME", "\"" + (System.getenv('UPDATE_CHANNEL_USERNAME') ?: 'HundgramCI') + "\""
 +            buildConfigField "long", "UPDATE_CHANNEL_ID", (System.getenv('UPDATE_CHANNEL_ID') ?: '4437164616L')
-+            buildConfigField "int", "TG_APP_ID", String.valueOf(Integer.parseInt(tgAppId))
-+            buildConfigField "String", "TG_APP_HASH", "\"" + tgAppHash + "\""
          }
      }
  
-@@ -262,21 +312,21 @@ def getProps(String propName) {
+@@ -262,21 +303,21 @@ def getProps(String propName) {
          return "";
      }
  }
@@ -327,7 +318,7 @@ index 0000000..0000000 100644
              if (privateBuild.exists()) {
                  privateBuild.delete()
              }
-@@ -284,4 +334,44 @@ task checkVisibility {
+@@ -284,4 +325,44 @@ task checkVisibility {
      }
  }
  
@@ -490,7 +481,7 @@ diff --git a/TMessagesProj/jni/CMakeLists.txt b/TMessagesProj/jni/CMakeLists.txt
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/CMakeLists.txt
 +++ b/TMessagesProj/jni/CMakeLists.txt
-@@ -196,6 +196,10 @@ set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_OPTIONS
+@@ -188,6 +188,10 @@ set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_OPTIONS
          -fno-strict-aliasing -Oz)
  set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_DEFINITIONS
          NULL=0 SOCKLEN_T=socklen_t LOCALE_NOT_USED ANDROID_NDK DISABLE_IMPORTGL AVOID_TABLES ANDROID_TILE_BASED_DECODE HAVE_STRCHRNUL=0 ANDROID_ARMV6_IDCT)
@@ -499,8 +490,8 @@ index 0000000..0000000 100644
 +            IMPORTED_LOCATION ${INU_SQLITE_DIR}/${ANDROID_ABI}/libsqlite.a)
 +endif()
  
- #breakpad
- add_library(breakpad STATIC
+ #voip
+ include(${CMAKE_HOME_DIRECTORY}/voip/CMakeLists.txt)
 diff --git a/TMessagesProj/jni/exports.map b/TMessagesProj/jni/exports.map
 index 0000000..0000000 100644
 --- a/TMessagesProj/jni/exports.map
@@ -518,7 +509,7 @@ diff --git a/TMessagesProj/proguard-rules.pro b/TMessagesProj/proguard-rules.pro
 index 0000000..0000000 100644
 --- a/TMessagesProj/proguard-rules.pro
 +++ b/TMessagesProj/proguard-rules.pro
-@@ -83,6 +83,21 @@
+@@ -94,6 +94,21 @@
  -keep class ru.noties.jlatexmath.** { *; }
  -dontwarn org.scilab.forge.jlatexmath.**
  
@@ -579,8 +570,8 @@ index 0000000..0000000 100644
  
 -    public static int APP_ID = 4;
 -    public static String APP_HASH = "014b35b6184100b085b0d0572f9b5103";
-+    public static int APP_ID = BuildConfig.TG_APP_ID;
-+    public static String APP_HASH = BuildConfig.TG_APP_HASH;
++    public static int APP_ID = 24432768;
++    public static String APP_HASH = "081555aafce571f3e4c4b3f9fe653dc1";
  
      // SafetyNet key for Google Identity SDK, set it to empty to disable
 -    public static String SAFETYNET_KEY = "AIzaSyDqt8P-7F7CPCseMkOiVRgb1LY8RN1bvH8";
@@ -602,7 +593,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.j
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
 +++ b/TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java
-@@ -1094,7 +1094,7 @@ public class ConnectionsManager extends BaseController {
+@@ -1102,7 +1102,7 @@ public class ConnectionsManager extends BaseController {
          if (Build.VERSION.SDK_INT < 19) {
              return USE_IPV4_ONLY;
          }
@@ -1236,29 +1227,6 @@ index 0000000..0000000 100644
                  if (telegramApp.apkName.isPresent) {
                      output.outputFileName.set(telegramApp.apkName)
                  }
-@@ -66,18 +67,22 @@ class TelegramBuildAppPlugin : Plugin<Project> {
-                 stringsXml.from(
-                     telegramModule.fileTree("src/main/res/values") {
-                         include("strings.xml")
-+                        include("strings_inu.xml")
-                     },
-                     project.fileTree("src/main/res/values") {
-                         include("strings.xml")
-+                        include("strings_inu.xml")
-                     }
-                 )
- 
-                 localizationFiles.from(
-                     telegramModule.fileTree("src/main/res") {
-                         include("values-*/strings.xml")
-+                        include("values-*/strings_inu.xml")
-                     },
-                     project.fileTree("src/main/res") {
-                         include("values-*/strings.xml")
-+                        include("values-*/strings_inu.xml")
-                     }
-                 )
- 
 diff --git a/buildSrc/src/main/kotlin/org/telegram/tasks/TelegramStringsTask.kt b/buildSrc/src/main/kotlin/org/telegram/tasks/TelegramStringsTask.kt
 index 0000000..0000000 100644
 --- a/buildSrc/src/main/kotlin/org/telegram/tasks/TelegramStringsTask.kt
@@ -1276,12 +1244,11 @@ diff --git a/gradle.properties b/gradle.properties
 index 0000000..0000000 100644
 --- a/gradle.properties
 +++ b/gradle.properties
-@@ -25,10 +25,10 @@ org.gradle.daemon=true
+@@ -25,9 +25,10 @@ org.gradle.daemon=true
  org.gradle.parallel=true
  org.gradle.configureondemand=false
  android.useAndroidX=true
 -android.enableJetifier=true
--android.defaults.buildfeatures.buildconfig=true
 +android.enableJetifier=false
  android.enableR8.fullMode=true
  android.r8.optimizedResourceShrinking=true

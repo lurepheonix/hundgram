@@ -3,6 +3,7 @@ package desu.inugram.helpers.dialogs
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -65,6 +66,7 @@ import org.telegram.ui.GroupCreateActivity
 import org.telegram.ui.IUpdateLayout
 import org.telegram.ui.LaunchActivity
 import org.telegram.ui.MainTabsActivity
+import org.telegram.ui.NewsActivity
 import org.telegram.ui.ProfileActivity
 import org.telegram.ui.ProxyListActivity
 import org.telegram.ui.SelectAnimatedEmojiDialog
@@ -74,6 +76,8 @@ import org.telegram.ui.Components.BulletinFactory
 import org.telegram.ui.Stars.StarGiftSheet
 import org.telegram.ui.Stars.StarsController
 import org.telegram.ui.UpdateLayoutWrapper
+import java.util.Collections
+import java.util.WeakHashMap
 
 @SuppressLint("StaticFieldLeak")
 object DrawerHelper {
@@ -90,7 +94,7 @@ object DrawerHelper {
     private var proxyObserver: NotificationCenter.NotificationCenterDelegate? = null
     private var updateLayout: IUpdateLayout? = null
     private var updateObserver: NotificationCenter.NotificationCenterDelegate? = null
-    private var menuDrawableRef: MenuDrawable? = null
+    private val menuDrawables = Collections.newSetFromMap(WeakHashMap<MenuDrawable, Boolean>())
     private var statusPopup: SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow? = null
 
     /** Root fragment on startup: stock `addFragmentToStack` + navigation drawer wiring. */
@@ -118,6 +122,12 @@ object DrawerHelper {
         }
     }
 
+    fun setEnabled(layout: INavigationLayout?, enabled: Boolean): Boolean {
+        InuConfig.NAVIGATION_DRAWER.value = enabled
+        if (enabled) ensureSetup(layout) else teardown(layout)
+        return enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && InuConfig.DRAWER_BACK_GESTURE.value
+    }
+
     @JvmStatic
     fun teardown(layout: INavigationLayout?) {
         val dlc = layout?.drawerLayoutContainer ?: return
@@ -133,7 +143,7 @@ object DrawerHelper {
         drawerCard = null
         fadeView = null
         updateLayout = null
-        menuDrawableRef = null
+        menuDrawables.clear()
     }
 
     fun refreshUpdateState() {
@@ -216,7 +226,26 @@ object DrawerHelper {
         fadeView = fade
         menuFrame.addView(fade, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
-        val column = LinearLayout(context)
+        val column = object : LinearLayout(context) {
+            // a weighted child gets the full height in the non-exact pass, and recyclerview lays the reversed menu out
+            // at that size, keeping those offsets after the exact pass shrinks it
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                if (!accountsAtBottom || MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.AT_MOST) {
+                    super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+                    return
+                }
+                measureChildWithMargins(accounts, widthMeasureSpec, 0, heightMeasureSpec, 0)
+                val available = MeasureSpec.getSize(heightMeasureSpec) - paddingTop - paddingBottom - accounts.measuredHeight
+                menuFrame.measure(
+                    getChildMeasureSpec(widthMeasureSpec, paddingLeft + paddingRight, ViewGroup.LayoutParams.MATCH_PARENT),
+                    MeasureSpec.makeMeasureSpec(maxOf(0, available), MeasureSpec.AT_MOST),
+                )
+                setMeasuredDimension(
+                    resolveSize(maxOf(accounts.measuredWidth, menuFrame.measuredWidth), widthMeasureSpec),
+                    paddingTop + paddingBottom + accounts.measuredHeight + menuFrame.measuredHeight,
+                )
+            }
+        }
         column.orientation = LinearLayout.VERTICAL
         column.addView(menuFrame, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         if (accountsAtBottom) {
@@ -361,18 +390,21 @@ object DrawerHelper {
         refreshMenuButton(false)
     }
 
-    /**
-     * Updates the menu drawable used as a back-button in the drawer-mode DialogsActivity to reflect
-     * the current pending-update state: exclamation when available, circular progress while
-     * downloading. Mirrors stock Telegram 11.4.2's `updateMenuButton`.
-     */
+    /** Drawer-mode menu button that shows the pending update state. Mirrors stock Telegram 11.4.2's `updateMenuButton`. */
     @JvmStatic
-    fun refreshMenuButton(drawable: MenuDrawable?, animated: Boolean) {
-        // The patch seeds with a non-null drawable on DialogsActivity creation; we cache the
-        // reference so notification observers can update the icon even when DialogsActivity
-        // isn't the top fragment (e.g. user is in AboutActivity when the check completes).
-        if (drawable != null) menuDrawableRef = drawable
-        val d = drawable ?: menuDrawableRef ?: return
+    fun createMenuDrawable(): MenuDrawable {
+        val drawable = MenuDrawable()
+        drawable.setRoundCap()
+        menuDrawables.add(drawable)
+        refreshMenuButton(drawable, false)
+        return drawable
+    }
+
+    private fun refreshMenuButton(animated: Boolean) {
+        for (drawable in menuDrawables.toList()) refreshMenuButton(drawable, animated)
+    }
+
+    private fun refreshMenuButton(d: MenuDrawable, animated: Boolean) {
         val type: Int
         val downloadProgress: Float
         if (SharedConfig.isAppUpdateAvailable()) {
@@ -391,10 +423,6 @@ object DrawerHelper {
         }
         d.setType(type, animated)
         d.setUpdateDownloadProgress(downloadProgress, animated)
-    }
-
-    private fun refreshMenuButton(animated: Boolean) {
-        refreshMenuButton(null, animated)
     }
 
     private fun updateBottomFade() {
@@ -748,6 +776,11 @@ object DrawerHelper {
                 close()
             }
 
+            ITEM_NEWS -> {
+                nav.presentFragment(NewsActivity().apply { inu_standalone = true })
+                close()
+            }
+
             ITEM_ARCHIVE -> {
                 val args = Bundle()
                 args.putInt("folderId", 1)
@@ -805,6 +838,7 @@ object DrawerHelper {
     private const val ITEM_PROXY = DrawerLayoutAdapter.ITEM_PROXY
     private const val ITEM_NIGHT_MODE = DrawerLayoutAdapter.ITEM_NIGHT_MODE
     private const val ITEM_ARCHIVE = DrawerLayoutAdapter.ITEM_ARCHIVE
+    private const val ITEM_NEWS = DrawerLayoutAdapter.ITEM_NEWS
     private const val ITEM_PLUGINS = DrawerLayoutAdapter.ITEM_PLUGINS
     private const val ITEM_NEW_CHANNEL = DrawerLayoutAdapter.ITEM_NEW_CHANNEL
 

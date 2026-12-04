@@ -18,7 +18,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoC
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/PhotoAttachPhotoCell.java
-@@ -263,10 +263,11 @@ public class PhotoAttachPhotoCell extends FrameLayout {
+@@ -273,10 +273,11 @@ public class PhotoAttachPhotoCell extends FrameLayout {
  
          videoPlayImageView = new ImageView(context);
          videoPlayImageView.setImageResource(R.drawable.play_mini_video);
@@ -149,7 +149,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawa
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/RLottieDrawable.java
-@@ -904,6 +904,10 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
+@@ -912,6 +912,10 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
      }
  
      public final void setLayerColor(String layerName, int color) {

@@ -11,7 +11,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivity
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java
-@@ -11023,6 +11023,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11052,6 +11052,7 @@ public class ChatActivityEnterView extends FrameLayout implements
          sendPlainEnabled = true;
          sendRoundEnabled = true;
          sendVoiceEnabled = true;
@@ -19,7 +19,7 @@ index 0000000..0000000 100644
  
          if (chat != null) {
              audioVideoButtonContainerForbidden = !(ChatObject.canSendVoice(chat) || (ChatObject.canSendRoundVideo(chat) && hasRecordVideo));
-@@ -11041,6 +11042,9 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11070,6 +11071,9 @@ public class ChatActivityEnterView extends FrameLayout implements
          } else if (userFull != null) {
              audioVideoButtonContainerForbidden = userFull.voice_messages_forbidden;
              userInfo = userFull;
@@ -29,7 +29,7 @@ index 0000000..0000000 100644
          }
          // [DICT-HOLD] forbidden voice → the dictation button where a model for the keyboard's languages exists; round
          // videos, where allowed (a group may forbid voices only), stay the button's other mode
-@@ -11064,7 +11068,6 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11093,7 +11097,6 @@ public class ChatActivityEnterView extends FrameLayout implements
              getThemedColor(Theme.key_glass_defaultIcon) : Color.WHITE, PorterDuff.Mode.SRC_IN));
          audioVideoSendButton.invalidate();
          updateFieldHint(false);
@@ -37,7 +37,7 @@ index 0000000..0000000 100644
          if (!sendRoundEnabled && currentModeVideo) {
              currentModeVideo = false;
          }
-@@ -11073,11 +11076,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11102,11 +11105,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              currentModeVideo = MessagesController.getGlobalMainSettings().getBoolean("currentModeVideo", false);
          }
          if (!sendVoiceEnabled && !currentModeVideo && !dictHoldMode) { // [DICT-HOLD] the voice slot dictates: it stays
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
          }
          if (dictHoldMode && !dictVideoAllowed) currentModeVideo = false; // [DICT-VOICE] video messages are forbidden too: always the voice flow
          setRecordVideoButtonVisible(currentModeVideo, false);
-@@ -11297,11 +11296,7 @@ public class ChatActivityEnterView extends FrameLayout implements
+@@ -11326,11 +11325,7 @@ public class ChatActivityEnterView extends FrameLayout implements
              currentModeVideo = false;
          }
          if (!sendVoiceEnabled && !currentModeVideo) {

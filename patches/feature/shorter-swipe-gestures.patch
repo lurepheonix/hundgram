@@ -16,7 +16,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayo
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ActionBar/ActionBarLayout.java
-@@ -1621,7 +1621,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+@@ -1622,7 +1622,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                          float x = containerView.getX();
                          float velX = velocityTracker.getXVelocity();
                          float velY = velocityTracker.getYVelocity();
@@ -25,7 +25,7 @@ index 0000000..0000000 100644
                          animateBackEndAnimation(backAnimation);
                      } else {
                          maybeStartTracking = false;
-@@ -3775,4 +3775,4 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
+@@ -3780,4 +3780,4 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
  
          return WindowInsetsCompat.CONSUMED;
      }
@@ -49,7 +49,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -4740,6 +4740,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -4751,6 +4751,7 @@ public class ChatActivity extends BaseFragment implements
              private float trackAnimationProgress;
              private float endTrackingX;
              private boolean wasTrackingVibrate;
@@ -57,7 +57,7 @@ index 0000000..0000000 100644
  
              private float springMultiplier = 2000f;
  
-@@ -4894,6 +4895,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -4912,6 +4913,7 @@ public class ChatActivity extends BaseFragment implements
                  }
                  boolean result = super.onInterceptTouchEvent(e);
                  if (actionBar.isActionModeShowed() || isReport()) {
@@ -65,7 +65,7 @@ index 0000000..0000000 100644
                      return result;
                  }
                  processTouchEvent(e);
-@@ -5193,6 +5195,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5211,6 +5213,7 @@ public class ChatActivity extends BaseFragment implements
                          }
                          startedTrackingPointerId = e.getPointerId(0);
                          maybeStartTrackingSlidingView = true;
@@ -73,7 +73,7 @@ index 0000000..0000000 100644
                          startedTrackingX = (int) e.getX();
                          startedTrackingY = (int) e.getY();
                      }
-@@ -5212,7 +5215,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5230,7 +5233,7 @@ public class ChatActivity extends BaseFragment implements
                              getParent().requestDisallowInterceptTouchEvent(true);
                          }
                      } else if (startedTrackingSlidingView) {
@@ -82,7 +82,7 @@ index 0000000..0000000 100644
                              if (!wasTrackingVibrate) {
                                  try {
                                      performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-@@ -5233,7 +5236,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5251,7 +5254,7 @@ public class ChatActivity extends BaseFragment implements
                          invalidate();
                      }
                  } else if (slidingView != null && (e == null || e.getPointerId(0) == startedTrackingPointerId && (e.getAction() == MotionEvent.ACTION_CANCEL || e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_POINTER_UP))) {
@@ -91,7 +91,7 @@ index 0000000..0000000 100644
                          MessageObject message = getSlidingMessageObject();
                          final boolean allowReplyOnOpenTopic = canSendMessageToTopic(message);
                          if (
-@@ -5359,6 +5362,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -5377,6 +5380,7 @@ public class ChatActivity extends BaseFragment implements
                  }
                  boolean result = super.onTouchEvent(e);
                  if (actionBar.isActionModeShowed() || isReport()) {
@@ -103,7 +103,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaL
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/SharedMediaLayout.java
-@@ -5768,13 +5768,20 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
+@@ -5850,13 +5850,20 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
              if (inu_additionalOffset != 0) {
                  if (Math.abs(velX) > 1500) {
                      backAnimation = animatingForward ? velX > 0 : velX < 0;
@@ -129,7 +129,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -1515,14 +1515,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -1514,14 +1514,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                                  if (Math.abs(velX) > 1500) {
                                      backAnimation = animatingForward ? velX > 0 : velX < 0;
                                  } else {
@@ -153,7 +153,7 @@ index 0000000..0000000 100644
                              }
                          }
                          float dx;
-@@ -2740,7 +2747,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2739,7 +2746,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
          @Override
          public float getSwipeThreshold(RecyclerView.ViewHolder viewHolder) {
@@ -166,7 +166,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java b/TMes
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/PhotoViewer.java
-@@ -19573,7 +19573,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
+@@ -19597,7 +19597,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                  zooming = false;
                  moving = false;
              } else if (draggingDown) {

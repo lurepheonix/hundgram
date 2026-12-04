@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
 +++ b/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java
-@@ -1683,6 +1683,7 @@ public class ImageLoader {
+@@ -1717,6 +1717,7 @@ public class ImageLoader {
              try {
                  return fileDrawable.getFrameAtTime(0, true);
              } finally {
@@ -24,7 +24,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFile
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/AnimatedFileDrawable.java
-@@ -214,6 +214,9 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
+@@ -218,6 +218,9 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
  
      @UiThread
      public void invalidateInternal() {

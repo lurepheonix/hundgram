@@ -14,7 +14,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCamer
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Components/InstantCameraView2.java
-@@ -784,6 +784,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -785,6 +785,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
              }
              updateButtons();
              inu_syncZoomSlider();
@@ -22,7 +22,7 @@ index 0000000..0000000 100644
          }
  
          @Override
-@@ -794,6 +795,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -795,6 +796,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
          @Override
          public void onCameraSwitchCompleted(@NonNull RoundVideoSession.CameraFacing facing) {
              cameraFlipSessionReady = true;
@@ -30,7 +30,7 @@ index 0000000..0000000 100644
              FileLog.d("RoundVideo camera flip session ready: facing=" + facing
                      + ", elapsedMs=" + getCameraFlipElapsedMs());
              maybeFinishCameraFlip();
-@@ -1149,6 +1151,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
+@@ -1150,6 +1152,10 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
          inu_zoomSlider.setZoom(RoundRecorderHelper.zoomProgressToT(zoomProgress, inu_getMaximumZoomRatio()), false);
      }
  
@@ -54,7 +54,7 @@ index 0000000..0000000 100644
  import java.io.IOException;
  import java.util.ArrayList;
  import java.util.Arrays;
-@@ -769,6 +771,7 @@ final class RoundVideoCameraController {
+@@ -770,6 +772,7 @@ final class RoundVideoCameraController {
          });
          appliedDisplayRotation = displayRotationDegrees();
          glProcessor.setDisplayRotation(appliedDisplayRotation);
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
          recordingSurface = glProcessor.start();
          if (dualActiveMode) {
              CameraSelection secondarySelection = selectionForFacing(
-@@ -1444,7 +1447,10 @@ final class RoundVideoCameraController {
+@@ -1445,7 +1448,10 @@ final class RoundVideoCameraController {
                      try {
                          activeFacing = selectedFacing;
                          repeatingBuilder = createRepeatingRequestBuilder(true);

@@ -44,6 +44,7 @@ its own update channel, pointing at Hundgram releases.)
     - 🐶 items stacked at the bottom, next to the account switcher
       - 🐶 floating drawer: a rounded card as tall as its content
   - 🐶 night mode switch item
+  - 🐶 news item, opens the news feed as a standalone page
   - 🐶 swiping right on the bottom tabs opens the drawer from any tab or folder
   - 🐶 material 3 styling: pill rows, rounded edge, inline account list, floating theme toggle
 - monet (material you) theme support - *based on [NagramX](https://github.com/risin42/NagramX)*, 🐶 improved. plus a quick switcher in appearance settings (light/dark/amoled/auto)
@@ -91,11 +92,13 @@ its own update channel, pointing at Hundgram releases.)
 
 ## dialogs list / main page
 
-- bottom tabs: 🐶 compact mode, reorder and pick tabs (news, contacts, calls, settings, profile), hide bar entirely, hide on scroll
+- bottom tabs: 🐶 compact mode, reorder and pick tabs (news, contacts, calls, settings, profile), hide bar entirely, hide on scroll (chats, news)
 - bottom tabs: material design 3 style with a pill indicator behind the selected icon, or 🐶 sleek style (mutually exclusive)
 - 🐶 news fallback in the chats top menu (next to contacts/calls) when no bottom tab leads to it
 - double-tap account tab to switch to next account
 - long-tap "chats" tab to pick folder from menu
+- 🐶 news tab remembers the last selected feed (for you / added)
+- 🐶 news: interactive reactions bar and comments button under expanded posts
 - cross-account chats (experimental, off by default): add a chat to another account's chat list, then open it and send messages from there without switching accounts
 - 🐶 cross-account forwards: switch account in the forward picker to forward messages from one account to a chat of another (relayed through the private chat between the two accounts, then cleaned up)
 - folder display modes: titles / titles+icons / icons-only
@@ -158,6 +161,7 @@ its own update channel, pointing at Hundgram releases.)
 - remove single message's file from cache from the message menu
 - "Repeat" in message menu - re-send the same message to the same chat
 - "Save to Downloads" for stickers & custom emoji (both in chat and in egs/sheets)
+- "Save to Gallery" / "Save to Downloads" for not yet downloaded media (downloads first, also in albums and selection mode; documents no longer need a second attempt)
 - "Send without pack" in the sticker preview menu: re-uploads the sticker (once, later sends reuse the upload) so it arrives without a link to its pack
 - customizable message context menu - reorder and hide items + long-tap forward/reply items + quick actions row (*ported from [NagramX](https://github.com/risin42/NagramX)*)
 - customizable chat menu + extra actions:
@@ -277,6 +281,7 @@ its own update channel, pointing at Hundgram releases.)
 - disable notification chat bubbles
 - 🐶 keep previous chats in the back stack when opening another chat
 - 🐶 disable cloud drafts upload
+- 🐶 disable telemetry (read metrics and feed events; likes/dislikes still go)
 - 🐶 don't autoplay widgets: widget messages show a placeholder and only start their engine after a tap
 - 🐶 disable wallpaper parallax
 - 🐶 disable scroll-snap in profile and settings
@@ -333,12 +338,13 @@ its own update channel, pointing at Hundgram releases.)
 - flaky networks: server time offset no longer reset to the epoch by a `bad_msg_notification` inside a container (messages sent meanwhile were dated 1 Jan 1970); session resets on old retransmitted server messages re-send pending requests with fresh msg_id/seqno instead of stale ones (which made the server reject them and cascaded into more resets)
 - an account no longer stays on "Waiting for network" after airplane mode/network changes until restart (the last connectivity broadcast could arrive before the network was reported usable, latching that account offline)
 - network stays awake in background for up to 2 minutes while generic requests (sends, getDifference) are pending, instead of pausing after 10 seconds regardless
+- returning to the app no longer sits on "Connecting..." for several seconds: connection attempts started in background (where Android drops the app's packets) are restarted on resume instead of waiting for TCP retransmits, and sockets aborted by Android in background are no longer retried in a loop until resume
 - text messages no longer show the "sent" tick on transport quick ack (server received the packet, not the send); the clock stays until the server confirms the message, which on bad links could be minutes later
 - sticker cutout/eraser edits no longer progressively fade and/or darken transparent PNGs
 - connection status title no longer gets stuck on "Updating..." when its transition animation is cancelled
 - accelerated video playback no longer applies an unnecessary pitch shift; live speed-slider changes use Android's low-latency audio mixer path
 - looping videos no longer freeze on a frame (then "can't play this file") when seeking close to the end: the playback-params audio buffer is capped at ~1s so the track still fills from the short remainder before the loop point
-- "Save to Downloads" copies uncached documents after downloading instead of requiring a second attempt
+- "Save to Gallery / Downloads" now works for media that isn't downloaded yet (it is downloaded first instead of requiring a second attempt)
 - auto video quality no longer sticks to the lowest track: bandwidth is measured from total download throughput instead of per-request timing (which read far too low with parallel requests and collapsed after a suspended connection), stream transfers are counted correctly, and an already cached low quality no longer overrides a better fit
 - "Auto" in the video quality menu now always shows the quality being played (stock only compared against the first of the variants at each resolution, and never refreshed when the player switched quality)
 - video quality menu checkmark is no longer black and barely visible on light themes
@@ -356,11 +362,16 @@ its own update channel, pointing at Hundgram releases.)
 - sticker-pack Edit button no longer ignores slower taps or inherits the recent-stickers Create button's long-press action
 - sticker editor send/favorites menu uses the editor's dark background instead of the app's light theme; other scrim menus also respect their local theme
 - non-square lottie animations (QR login, folder in/out, 2FA, calls log, voice mic icons, ...) no longer stretched to their square-ish target size (stock's new tlottie renderer scales axes independently; rlottie fitted and centered them)
+- expanded profile photo counter no longer overlaps the edit button
+- profile crash when the shared media section disappeared and reappeared before the list laid out
+- comment button on emoji-only channel posts no longer overlaps the reply panel
 - non-square webm stickers rendered off-center in the emoji panel (precached frames were blitted top-left and scaled by width only)
 - webm sticker permanently stuck blank until the app is restarted (an image load cancelled mid-flight published a decoder-less drawable into the animation cache, whose stream stayed cancelled and which never retried decoding)
 - webm sticker stuck blank when its download finished between the stream's availability check and its wait (the finish notification was lost and the decoder thread blocked forever)
 - webm stickers played too fast (frame pacing was driven by the container's declared fps instead of frame timestamps, so variable-rate or mis-probed webm ran at up to 2x)
 - recyclerlistview double-tap requires same view
+- post opened from news floating mid-screen with empty space under it when it is the newest in the chat
+- news posts lighting up the whole row when tapping a link, spoiler, code copy button or a cut post (none of which open the post)
 - list ripple left behind when the pressed row moves because another row changed height (selector was only re-synced on scroll)
 - link ripples in album captions work across the entire group
 - link long-tap menu no longer draws the lifted link 2dp to the left of the actual text (the scrim was being nudged onto the popup's scale pivot even when it isn't morphing into a rewritten url)
