@@ -62,11 +62,11 @@ object BlockedMessagesHelper {
 
     @JvmStatic
     fun isHideMode(): Boolean {
-        return isBlockedHideMode() || isPluginFiltering()
+        return isBlockedHideMode() || isPluginFiltering() || MessageFiltersHelper.hasAnyHide()
     }
 
     fun hasFiltered(messages: List<MessageObject>): Boolean {
-        if (!isEnabled() && !isPluginFiltering()) return false
+        if (!isEnabled() && !isPluginFiltering() && !MessageFiltersHelper.hasAny()) return false
         return messages.any {
             shouldSpoil(it)
                 // #if PLUGINS
@@ -142,6 +142,7 @@ object BlockedMessagesHelper {
         // #if PLUGINS
         if (PluginMessageFilters.getVerdict(messageObject)?.hide == true) return true
         // #endif
+        if (MessageFiltersHelper.shouldHide(messageObject)) return true
         return isBlockedHideMode() && isBlockedMessage(messageObject)
     }
 
@@ -152,6 +153,7 @@ object BlockedMessagesHelper {
         // #if PLUGINS
         if (PluginMessageFilters.getVerdict(messageObject)?.let { it.hide || it.spoiler } == true) return true
         // #endif
+        if (MessageFiltersHelper.shouldSpoil(messageObject)) return true
         return isEnabled() && isBlockedMessage(messageObject)
     }
 

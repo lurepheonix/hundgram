@@ -7,6 +7,7 @@ import desu.inugram.InuHooks
 import desu.inugram.SearchRegistry
 import desu.inugram.helpers.InuUtils
 import desu.inugram.helpers.chat.BlockedMessagesHelper
+import desu.inugram.helpers.chat.MessageFiltersHelper
 import desu.inugram.helpers.chat.DoubleTapAction
 import desu.inugram.helpers.chat.DoubleTapActionHelper
 import desu.inugram.helpers.chat.DoubleTapContext
@@ -247,6 +248,17 @@ class MessagesSettingsActivity : SettingsPageActivity() {
             )
         }
         items.add(UItem.asShadow(null))
+        items.add(
+            UItem.asButton(
+                BUTTON_MESSAGE_FILTERS,
+                LocaleController.getString(R.string.InuMessageFilters),
+                LocaleController.formatString(
+                    R.string.InuMessageFiltersCount,
+                    MessageFiltersHelper.getFilters(currentAccount).size,
+                ),
+            )
+        )
+        items.add(UItem.asShadow(LocaleController.getString(R.string.InuMessageFiltersInfo)))
 
         items.add(UItem.asHeader(LocaleController.getString(R.string.InuDoubleTapActions)))
         items.add(
@@ -428,6 +440,8 @@ class MessagesSettingsActivity : SettingsPageActivity() {
 
             BUTTON_PINNED_REACTIONS -> presentFragment(PinnedReactionsActivity())
 
+            BUTTON_MESSAGE_FILTERS -> presentFragment(MessageFiltersActivity())
+
             BUTTON_MESSAGE_MENU_ORDER -> presentFragment(MessageMenuOrderActivity())
 
             BUTTON_DOUBLE_TAP_INCOMING -> showDoubleTapSelector(view, DoubleTapContext.INCOMING)
@@ -539,6 +553,7 @@ class MessagesSettingsActivity : SettingsPageActivity() {
         private val BUTTON_BLOCKED_MESSAGES_MODE = InuUtils.generateId()
         private val BUTTON_BLOCKED_MESSAGES_EXTRA = InuUtils.generateId()
         private val TOGGLE_BLOCKED_MESSAGES_REPLIES = InuUtils.generateId()
+        private val BUTTON_MESSAGE_FILTERS = InuUtils.generateId()
 
         private fun textSpoilerModeLabel(value: Int): String = when (value) {
             InuConfig.TextSpoilerModeItem.SIMPLE -> LocaleController.getString(R.string.InuTextSpoilerModeSimple)
@@ -602,6 +617,7 @@ class MessagesSettingsActivity : SettingsPageActivity() {
                 SearchRegistry.Entry("blocked-messages-mode", R.string.InuBlockedMessagesMode, BUTTON_BLOCKED_MESSAGES_MODE),
                 SearchRegistry.Entry("blocked-messages-extra", R.string.InuBlockedMessagesExtra, BUTTON_BLOCKED_MESSAGES_EXTRA),
                 SearchRegistry.Entry("blocked-messages-replies", R.string.InuBlockedMessagesHideReplies, TOGGLE_BLOCKED_MESSAGES_REPLIES),
+                SearchRegistry.Entry("message-filters", R.string.InuMessageFilters, BUTTON_MESSAGE_FILTERS),
             ),
         )
     }

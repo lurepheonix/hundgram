@@ -201,6 +201,7 @@ its own update channel, pointing at Hundgram releases.)
   - also hide messages from a custom list of users/channels without blocking them (via settings picker or profile menu)
   - never applied inside the peer's own chat (their DM, or the hidden channel itself)
   - optionally also hide replies to those users
+  - 🐶 custom message filters: named hide/spoiler rules by chat, sender and message type (incl. forwards and channel posts), managed per-account in Messages settings; when the latest message is hidden, chat previews fall back to the newest visible one (search still finds everything, unread counters keep counting)
 
 ## message input / formatting
 

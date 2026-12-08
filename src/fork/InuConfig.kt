@@ -263,6 +263,11 @@ object InuConfig {
     @JvmField
     val BLOCKED_MESSAGES_HIDE_REPLIES = BoolItem("blocked_messages_hide_replies", false)
 
+    // custom message filters: JSON map of accountId -> [filter]. read/written
+    // through MessageFiltersHelper so it stays per-account and backup-friendly.
+    @JvmField
+    val MESSAGE_FILTERS = StringItem("message_filters", "{}")
+
     class AttachCameraModeItem : IntItem("attach_camera_mode", STATIC) {
         // Migrate the old `disable_instant_camera` boolean toggle: on → static, off → instant.
         override fun read(prefs: SharedPreferences): Int {

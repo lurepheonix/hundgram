@@ -233,6 +233,13 @@ abstract class SettingsPageActivity : UniversalFragment() {
         checked: Boolean,
     ): UItem = mkTwoLineCheckItem(id, textRes, infoRes, checked, split = true)
 
+    protected fun mkSplitCheckItem(
+        id: Int,
+        text: CharSequence,
+        subtext: CharSequence?,
+        checked: Boolean,
+    ): UItem = CheckCellFactory.of(id, text, subtext, null, checked, null, multiline = true, split = true)
+
     protected fun isSplitSwitchClick(view: View, x: Float): Boolean = (view as? SettingButtonCell)?.isOnSwitch(x) == true
 
     class ExperimentalSpan : ReplacementSpan {

@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: The Ghost <lurepheonix@gmail.com>
+Date: Wed, 9 Dec 2026 03:10:19 +0400
+Subject: Dialog preview fallback for custom message filters
+
+---
+ .../src/main/java/org/telegram/ui/Cells/DialogCell.java          | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/Cells/DialogCell.java
+@@ -3405,6 +3405,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
+                         clearingDialog = MessagesController.getInstance(currentAccount).isClearingDialog(dialog.id);
+                         groupMessages = MessagesController.getInstance(currentAccount).dialogMessage.get(dialog.id);
+                         message = groupMessages != null && groupMessages.size() > 0 ? groupMessages.get(0) : null;
++                        message = desu.inugram.helpers.chat.MessageFiltersHelper.pickDialogPreview(currentAccount, dialog.id, groupMessages, message);
+                         lastUnreadState = message != null && message.isUnread();
+                         TLRPC.Chat localChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
+                         boolean isForumCell = localChat != null && localChat.forum && !isTopic;

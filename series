@@ -503,3 +503,4 @@ bugfix/news-text-action-ripple.patch
 bugfix/gif-decoder-retry.patch
 bugfix/video-near-end-freeze.patch
 bugfix/reset-dialogs-clears-topics.patch
+feature/message-filters-dialogs.patch
