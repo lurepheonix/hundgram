@@ -54,7 +54,7 @@ index 0000000..0000000 100644
  import java.io.IOException;
  import java.util.ArrayList;
  import java.util.Arrays;
-@@ -770,6 +772,7 @@ final class RoundVideoCameraController {
+@@ -799,6 +801,7 @@ final class RoundVideoCameraController {
          });
          appliedDisplayRotation = displayRotationDegrees();
          glProcessor.setDisplayRotation(appliedDisplayRotation);
@@ -62,7 +62,7 @@ index 0000000..0000000 100644
          recordingSurface = glProcessor.start();
          if (dualActiveMode) {
              CameraSelection secondarySelection = selectionForFacing(
-@@ -1445,7 +1448,10 @@ final class RoundVideoCameraController {
+@@ -1474,7 +1477,10 @@ final class RoundVideoCameraController {
                      try {
                          activeFacing = selectedFacing;
                          repeatingBuilder = createRepeatingRequestBuilder(true);

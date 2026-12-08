@@ -185,6 +185,33 @@
     <string name="InuBlockedMessagesExtraCount">%1$d kişi/grup</string>
     <string name="InuBlockedMessagesHideReplies">Onlara verilen yanıtları da gizle</string>
     <string name="InuBlockedMessagesHideRepliesInfo">Engellenen bir kullanıcının mesajına yanıt veren gelen mesajlar</string>
+    <string name="InuMessageFilters">Mesaj filtreleri</string>
+    <string name="InuMessageFiltersInfo">Kurallara uyan mesajları gizle veya spoilerla</string>
+    <string name="InuMessageFiltersFullInfo">Kurallara uyan mesajları gizleyin veya spoiler ile kapatın: sohbet, gönderen ve mesaj türü. Belirlenen tüm koşulların eşleşmesi gerekir (boş, hepsi demektir). En son mesaj gizliyse, sohbet önizlemelerinde görünen en yeni mesaj gösterilir.</string>
+    <string name="InuMessageFiltersCount">%1$d filtre</string>
+    <string name="InuMessageFiltersEmpty">Henüz filtre yok</string>
+    <string name="InuMessageFilterAdd">Yeni filtre</string>
+    <string name="InuMessageFilterName">Ad</string>
+    <string name="InuMessageFilterNameHint">Filtre adı</string>
+    <string name="InuMessageFilterEnabled">Etkin</string>
+    <string name="InuMessageFilterAction">Eylem</string>
+    <string name="InuMessageFilterChats">Sohbetler</string>
+    <string name="InuMessageFilterChatsInfo">Filtrenin uygulanacağı sohbetler. Boşsa tüm sohbetler. Satır başına bir ID veya @kullanıcıadı.</string>
+    <string name="InuMessageFilterSenders">Gönderenler</string>
+    <string name="InuMessageFilterSendersInfo">Yönlendirme kaynakları dahil, filtrenin uygulanacağı mesaj yazarları. Boşsa herkes. Satır başına bir ID veya @kullanıcıadı.</string>
+    <string name="InuMessageFilterPick">Listeden seç…</string>
+    <string name="InuMessageFilterEditList">Listeyi düzenle…</string>
+    <string name="InuMessageFilterAny">Tümü</string>
+    <string name="InuMessageFilterTypes">Mesaj türleri</string>
+    <string name="InuMessageFilterTypesInfo">Tüm türlere uyması için hepsinin işaretini kaldırın.</string>
+    <string name="InuMessageFilterTypeText">Metin</string>
+    <string name="InuMessageFilterTypeSticker">Stickerlar</string>
+    <string name="InuMessageFilterTypeForwardAny">Yönlendirmeler (tümü)</string>
+    <string name="InuMessageFilterTypeForwardChannel">Kanal gönderileri</string>
+    <string name="InuMessageFilterDelete">Filtreyi sil</string>
+    <string name="InuMessageFilterDeleteConfirm">Bu filtre silinsin mi?</string>
+    <string name="InuMessageFilterTokensHint">Satır başına bir ID veya @kullanıcıadı</string>
+    <string name="InuMessageFilterTypesCount">%1$d tür</string>
     <string name="InuHideMessages">Mesajları gizle</string>
     <string name="InuShowHiddenMessages">Mesajları göster</string>
     <string name="InuSpoilers">Sürprizler (Spoilers)</string>
@@ -487,6 +514,10 @@
 
     <string name="InuNonIslandUI">Klasik Arayüz</string>
     <string name="InuInterfaceStyle">Arayüz stili</string>
+    <string name="InuTabletMode">Tablet modu</string>
+    <string name="InuTabletModeAuto">Otomatik</string>
+    <string name="InuTabletModeOn">Açık</string>
+    <string name="InuTabletModeOff">Kapalı</string>
     <string name="InuTypographyAndIcons">Tipografi &amp; simgeler</string>
     <string name="InuMotion">Hareket</string>
     <string name="InuFormatting">Biçimlendirme</string>
@@ -507,6 +538,7 @@
     <string name="InuNonIslandGlobalSearch">Genel arama</string>
     <string name="InuNonIslandChatElements">Sohbet ögeleri</string>
     <string name="InuNonIslandHeaders">Başlıklar</string>
+    <string name="InuNonIslandPhotoViewer">Fotoğraf görüntüleyici</string>
     <string name="InuNonIslandHint">Klasik Arayüz, yeni (>12.6) \"Likit Cam\" arayüz değişikliklerinin bazılarını eski düz tasarıma geri döndürür (mümkün olduğu kadar).\nMuhtemelen bir sürü görsel hata olabilir, bilginize.</string>
 
     <string name="InuHideFadeView">Solma görünümlerini gizle</string>

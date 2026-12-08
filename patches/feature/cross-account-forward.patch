@@ -12,7 +12,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMe
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
-@@ -13130,6 +13130,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -13151,6 +13151,7 @@ public class ChatActivity extends BaseFragment implements
          args.putInt("hasPoll", hasPoll);
          args.putBoolean("hasInvoice", hasInvoice);
          args.putBoolean("canSelectTopics", true);
@@ -20,7 +20,7 @@ index 0000000..0000000 100644
          DialogsActivity fragment = new DialogsActivity(args);
          fragment.setDelegate(ChatActivity.this);
          presentFragment(fragment);
-@@ -35330,6 +35331,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -35364,6 +35365,7 @@ public class ChatActivity extends BaseFragment implements
                  }
                  args.putBoolean("hasInvoice", forwardingMessage.isInvoice());
                  args.putBoolean("canSelectTopics", true);
@@ -28,7 +28,7 @@ index 0000000..0000000 100644
                  DialogsActivity fragment = new DialogsActivity(args);
                  fragment.setDelegate(this);
                  presentFragment(fragment);
-@@ -36403,8 +36405,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -36437,8 +36439,9 @@ public class ChatActivity extends BaseFragment implements
                  }
              }
          }
@@ -39,7 +39,7 @@ index 0000000..0000000 100644
              if (chat != null) {
                  for (int i = 0; i < fmessages.size(); i++) {
                      int sendError = SendMessagesHelper.canSendMessageToChat(chat, fmessages.get(i));
-@@ -36416,8 +36419,8 @@ public class ChatActivity extends BaseFragment implements
+@@ -36450,8 +36453,8 @@ public class ChatActivity extends BaseFragment implements
              }
          }
  
@@ -50,7 +50,7 @@ index 0000000..0000000 100644
                  if (fragment.resetDelegate) {
                      fragment.setDelegate(null);
                  }
-@@ -36438,7 +36441,9 @@ public class ChatActivity extends BaseFragment implements
+@@ -36472,7 +36475,9 @@ public class ChatActivity extends BaseFragment implements
  
                  messagePreviewParams = null;
                  hideFieldPanel(false);
@@ -61,7 +61,7 @@ index 0000000..0000000 100644
                      final long did = dids.get(a).dialogId;
                      final Long price = prices == null ? (Long) 0L : prices.get(did);
                      if (message != null) {
-@@ -36454,7 +36459,7 @@ public class ChatActivity extends BaseFragment implements
+@@ -36488,7 +36493,7 @@ public class ChatActivity extends BaseFragment implements
                  ChatHelper.clearForwardFlags();
                  fragment.finishFragment();
                  createUndoView();
@@ -74,7 +74,7 @@ diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/
 index 0000000..0000000 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -2836,6 +2836,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -2818,6 +2818,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              selectAlertStringGroup = arguments.getString("selectAlertStringGroup");
              addToGroupAlertString = arguments.getString("addToGroupAlertString");
              allowSwitchAccount = arguments.getBoolean("allowSwitchAccount");
@@ -88,7 +88,7 @@ index 0000000..0000000 100644
              checkCanWrite = arguments.getBoolean("checkCanWrite", true);
              afterSignup = arguments.getBoolean("afterSignup", false);
              folderId = arguments.getInt("folderId", 0);
-@@ -14609,6 +14616,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14587,6 +14594,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                      o.dismiss();
  
                      if (getParentActivity() == null) return;

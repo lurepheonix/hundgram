@@ -394,6 +394,10 @@
 
     <string name="InuNonIslandUI">经典界面</string>
     <string name="InuInterfaceStyle">界面风格</string>
+    <string name="InuTabletMode">平板模式</string>
+    <string name="InuTabletModeAuto">自动</string>
+    <string name="InuTabletModeOn">开启</string>
+    <string name="InuTabletModeOff">关闭</string>
     <string name="InuAnimationSpeed">动画速度</string>
     <string name="InuAnimationSpeedInstant">瞬间</string>
     <string name="InuAnimationSpeedInfo">注意：基于弹簧的动画（底部弹层、弹窗、部分过渡）和某些动画不受影响。</string>
@@ -402,6 +406,7 @@
     <string name="InuNonIslandGlobalSearch">全局搜索</string>
     <string name="InuNonIslandChatElements">聊天元素</string>
     <string name="InuNonIslandHeaders">标题栏</string>
+    <string name="InuNonIslandPhotoViewer">图片查看器</string>
     <string name="InuNonIslandHint">经典界面会将新版 (>12.6) 「Liquid Glass」界面的部分改动尽力还原为旧的扁平设计。\n可能仍有一些视觉缺陷，请知悉。</string>
 
     <string name="InuHideFadeView">隐藏渐隐视图</string>
@@ -763,6 +768,33 @@
     <string name="InuBlockedMessagesExtraCount">%1$d 位用户</string>
     <string name="InuBlockedMessagesHideReplies">同时隐藏回复他们的消息</string>
     <string name="InuBlockedMessagesHideRepliesInfo">回复被屏蔽用户消息的传入消息</string>
+    <string name="InuMessageFilters">消息过滤器</string>
+    <string name="InuMessageFiltersInfo">隐藏符合自定义规则的消息或将其设为剧透</string>
+    <string name="InuMessageFiltersFullInfo">隐藏符合自定义规则的消息或将其设为剧透:聊天、发送者和消息类型。所有已设置的条件都必须匹配(空即为任意)。隐藏最新消息后,聊天预览将显示最新的可见消息。</string>
+    <string name="InuMessageFiltersCount">%1$d 个过滤器</string>
+    <string name="InuMessageFiltersEmpty">还没有过滤器</string>
+    <string name="InuMessageFilterAdd">新建过滤器</string>
+    <string name="InuMessageFilterName">名称</string>
+    <string name="InuMessageFilterNameHint">过滤器名称</string>
+    <string name="InuMessageFilterEnabled">已启用</string>
+    <string name="InuMessageFilterAction">动作</string>
+    <string name="InuMessageFilterChats">聊天</string>
+    <string name="InuMessageFilterChatsInfo">过滤器适用的聊天。留空即为全部聊天。每行一个 ID 或 @用户名。</string>
+    <string name="InuMessageFilterSenders">发送者</string>
+    <string name="InuMessageFilterSendersInfo">过滤器适用的消息作者,包括转发来源。留空即为任何人。每行一个 ID 或 @用户名。</string>
+    <string name="InuMessageFilterPick">从列表中选择…</string>
+    <string name="InuMessageFilterEditList">编辑列表…</string>
+    <string name="InuMessageFilterAny">任意</string>
+    <string name="InuMessageFilterTypes">消息类型</string>
+    <string name="InuMessageFilterTypesInfo">取消全选以匹配所有类型。</string>
+    <string name="InuMessageFilterTypeText">文本</string>
+    <string name="InuMessageFilterTypeSticker">贴纸</string>
+    <string name="InuMessageFilterTypeForwardAny">转发(全部)</string>
+    <string name="InuMessageFilterTypeForwardChannel">频道帖子</string>
+    <string name="InuMessageFilterDelete">删除过滤器</string>
+    <string name="InuMessageFilterDeleteConfirm">删除此过滤器?</string>
+    <string name="InuMessageFilterTokensHint">每行一个 ID 或 @用户名</string>
+    <string name="InuMessageFilterTypesCount">%1$d 种类型</string>
     <string name="InuHideMessages">隐藏消息</string>
     <string name="InuShowHiddenMessages">显示消息</string>
     <string name="InuSpoilers">剧透</string>

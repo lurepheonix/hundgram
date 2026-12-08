@@ -395,6 +395,10 @@
 
     <string name="InuNonIslandUI">クラシック UI</string>
     <string name="InuInterfaceStyle">インターフェーススタイル</string>
+    <string name="InuTabletMode">タブレットモード</string>
+    <string name="InuTabletModeAuto">自動</string>
+    <string name="InuTabletModeOn">オン</string>
+    <string name="InuTabletModeOff">オフ</string>
     <string name="InuAnimationSpeed">アニメーション速度</string>
     <string name="InuAnimationSpeedInstant">瞬時</string>
     <string name="InuAnimationSpeedInfo">注：スプリングベースのアニメーション（ボトムシート、ポップアップ、一部の遷移）と一部のアニメーションは影響を受けません。</string>
@@ -403,6 +407,7 @@
     <string name="InuNonIslandGlobalSearch">グローバル検索</string>
     <string name="InuNonIslandChatElements">チャット要素</string>
     <string name="InuNonIslandHeaders">ヘッダー</string>
+    <string name="InuNonIslandPhotoViewer">フォトビューアー</string>
     <string name="InuNonIslandHint">クラシック UI は、新しい (>12.6) 「Liquid Glass」UI の変更の一部を、可能な範囲で以前のフラットなデザインに戻します。\n視覚的なバグがいくつか残っている可能性があるのでご注意ください。</string>
 
     <string name="InuHideFadeView">フェードビューを非表示</string>
@@ -764,6 +769,33 @@
     <string name="InuBlockedMessagesExtraCount">%1$d 人</string>
     <string name="InuBlockedMessagesHideReplies">そのユーザーへの返信も非表示にする</string>
     <string name="InuBlockedMessagesHideRepliesInfo">ブロックしたユーザーのメッセージに返信している受信メッセージ</string>
+    <string name="InuMessageFilters">メッセージフィルター</string>
+    <string name="InuMessageFiltersInfo">条件に合うメッセージを非表示またはスポイラーにする</string>
+    <string name="InuMessageFiltersFullInfo">条件に合うメッセージを非表示またはスポイラーにします: チャット、送信者、メッセージの種類。設定した条件はすべて一致する必要があります(空欄はすべて対象)。最新のメッセージが非表示の場合、チャットプレビューには直近の表示可能なメッセージが表示されます。</string>
+    <string name="InuMessageFiltersCount">%1$d 件のフィルター</string>
+    <string name="InuMessageFiltersEmpty">フィルターはまだありません</string>
+    <string name="InuMessageFilterAdd">新しいフィルター</string>
+    <string name="InuMessageFilterName">名前</string>
+    <string name="InuMessageFilterNameHint">フィルター名</string>
+    <string name="InuMessageFilterEnabled">有効</string>
+    <string name="InuMessageFilterAction">動作</string>
+    <string name="InuMessageFilterChats">チャット</string>
+    <string name="InuMessageFilterChatsInfo">フィルターを適用するチャット。空欄はすべてのチャットが対象。1行にIDまたは@ユーザー名を1つ。</string>
+    <string name="InuMessageFilterSenders">送信者</string>
+    <string name="InuMessageFilterSendersInfo">フィルターを適用するメッセージの作成者(転送元を含む)。空欄は全員が対象。1行にIDまたは@ユーザー名を1つ。</string>
+    <string name="InuMessageFilterPick">リストから選択…</string>
+    <string name="InuMessageFilterEditList">リストを編集…</string>
+    <string name="InuMessageFilterAny">すべて</string>
+    <string name="InuMessageFilterTypes">メッセージの種類</string>
+    <string name="InuMessageFilterTypesInfo">すべて外すと全種類が対象になります。</string>
+    <string name="InuMessageFilterTypeText">テキスト</string>
+    <string name="InuMessageFilterTypeSticker">スタンプ</string>
+    <string name="InuMessageFilterTypeForwardAny">転送(すべて)</string>
+    <string name="InuMessageFilterTypeForwardChannel">チャンネルの投稿</string>
+    <string name="InuMessageFilterDelete">フィルターを削除</string>
+    <string name="InuMessageFilterDeleteConfirm">このフィルターを削除しますか?</string>
+    <string name="InuMessageFilterTokensHint">1行にIDまたは@ユーザー名を1つ</string>
+    <string name="InuMessageFilterTypesCount">%1$d 種類</string>
     <string name="InuHideMessages">メッセージを非表示にする</string>
     <string name="InuShowHiddenMessages">メッセージを表示する</string>
     <string name="InuSpoilers">スポイラー</string>
