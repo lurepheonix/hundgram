@@ -504,7 +504,7 @@
     <string name="InuFormattingPopupDivider">——————</string>
     <string name="InuCut">剪切</string>
     <string name="InuCodeLanguage">代码语言</string>
-    <string name="InuVersion">Hundgram v%1$s (基于 %2$s, 构建 %3$s, Inugram v%4$s)</string>
+    <string name="InuVersion">Hundgram v%1$s (基于 %2$s, 构建 %3$s, Inugram v%4$s, %5$s)</string>
 
     <string name="InuBuildFull">插件版</string>
     <string name="InuBuildPluginless">无插件版</string>
@@ -591,7 +591,7 @@
     </plurals>
     <string name="InuBackupImportSheetApply">是，应用</string>
     <string name="InuBackupImportSheetCancel">否，保持不变</string>
-    <string name="InuCloudSync">同步设置</string>
+    <string name="InuCloudSync">云同步</string>
     <string name="InuCloudSyncDesc">将 Hundgram 设置备份到 Telegram 云端，并在其他设备上恢复。\n\n使用 [CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage)，你的数据不会发送到我们的服务器。</string>
 
     <string name="InuBackupSettings">备份与重置</string>
@@ -779,9 +779,9 @@
     <string name="InuMessageFilterEnabled">已启用</string>
     <string name="InuMessageFilterAction">动作</string>
     <string name="InuMessageFilterChats">聊天</string>
-    <string name="InuMessageFilterChatsInfo">过滤器适用的聊天。留空即为全部聊天。每行一个 ID 或 @用户名。</string>
+    <string name="InuMessageFilterChatsInfo">过滤器适用的聊天。留空即为全部聊天。每行一个 ID 或 @username。</string>
     <string name="InuMessageFilterSenders">发送者</string>
-    <string name="InuMessageFilterSendersInfo">过滤器适用的消息作者,包括转发来源。留空即为任何人。每行一个 ID 或 @用户名。</string>
+    <string name="InuMessageFilterSendersInfo">过滤器适用的消息作者,包括转发来源。留空即为任何人。每行一个 ID 或 @username。</string>
     <string name="InuMessageFilterPick">从列表中选择…</string>
     <string name="InuMessageFilterEditList">编辑列表…</string>
     <string name="InuMessageFilterAny">任意</string>
@@ -793,7 +793,7 @@
     <string name="InuMessageFilterTypeForwardChannel">频道帖子</string>
     <string name="InuMessageFilterDelete">删除过滤器</string>
     <string name="InuMessageFilterDeleteConfirm">删除此过滤器?</string>
-    <string name="InuMessageFilterTokensHint">每行一个 ID 或 @用户名</string>
+    <string name="InuMessageFilterTokensHint">每行一个 ID 或 @username</string>
     <string name="InuMessageFilterTypesCount">%1$d 种类型</string>
     <string name="InuHideMessages">隐藏消息</string>
     <string name="InuShowHiddenMessages">显示消息</string>

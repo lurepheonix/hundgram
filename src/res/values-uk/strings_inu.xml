@@ -627,7 +627,7 @@
     <string name="InuCodeLanguage">Мова коду</string>
     <string name="InuBuildFull">З плагінами</string>
     <string name="InuBuildPluginless">Без плагінів</string>
-    <string name="InuVersion">Inugram v%1$s (%4$s, на основі %2$s, збірка %3$s)</string>
+    <string name="InuVersion">Hundgram v%1$s (%4$s, %5$s, на основі %2$s, збірка %3$s)</string>
     <string name="InuSearchFilter">Фільтр за типом медіа</string>
     <string name="InuSearchFilterPhotos">Фото</string>
     <string name="InuSearchFilterVideos">Відео</string>

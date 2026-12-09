@@ -507,7 +507,7 @@
     <string name="InuFormattingPopupDivider">——————</string>
     <string name="InuCut">Вырезать</string>
     <string name="InuCodeLanguage">Язык кода</string>
-    <string name="InuVersion">Hundgram v%1$s (на основе %2$s, сборка %3$s, Inugram v%4$s)</string>
+    <string name="InuVersion">Hundgram v%1$s (на основе %2$s, сборка %3$s, Inugram v%4$s, %5$s)</string>
 
     <string name="InuBuildFull">С плагинами</string>
     <string name="InuBuildPluginless">Без плагинов</string>
@@ -599,7 +599,7 @@
     </plurals>
     <string name="InuBackupImportSheetApply">Да, применить</string>
     <string name="InuBackupImportSheetCancel">Нет, оставить как есть</string>
-    <string name="InuCloudSync">Синхронизация настроек</string>
+    <string name="InuCloudSync">Облачная синхронизация</string>
     <string name="InuCloudSyncDesc">Сохраните настройки Hundgram в облако Telegram и восстановите их на другом устройстве.\n\nИспользуется [CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage), ваши данные не отправляются на наши серверы.</string>
 
     <string name="InuBackupSettings">Резервная копия и сброс</string>

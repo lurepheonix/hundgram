@@ -505,7 +505,7 @@
     <string name="InuFormattingPopupDivider">——————</string>
     <string name="InuCut">切り取り</string>
     <string name="InuCodeLanguage">コードの言語</string>
-    <string name="InuVersion">Hundgram v%1$s (%2$s ベース, ビルド %3$s, Inugram v%4$s)</string>
+    <string name="InuVersion">Hundgram v%1$s (%2$s ベース, ビルド %3$s, Inugram v%4$s, %5$s)</string>
 
     <string name="InuBuildFull">プラグインあり</string>
     <string name="InuBuildPluginless">プラグインなし</string>
@@ -592,7 +592,7 @@
     </plurals>
     <string name="InuBackupImportSheetApply">はい、適用する</string>
     <string name="InuBackupImportSheetCancel">いいえ、そのままにする</string>
-    <string name="InuCloudSync">設定を同期</string>
+    <string name="InuCloudSync">クラウド同期</string>
     <string name="InuCloudSyncDesc">Hundgram の設定を Telegram クラウドにバックアップし、他のデバイスで復元します。\n\n[CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage) を使用するため、データが当方のサーバーに送信されることはありません。</string>
 
     <string name="InuBackupSettings">バックアップとリセット</string>
@@ -780,9 +780,9 @@
     <string name="InuMessageFilterEnabled">有効</string>
     <string name="InuMessageFilterAction">動作</string>
     <string name="InuMessageFilterChats">チャット</string>
-    <string name="InuMessageFilterChatsInfo">フィルターを適用するチャット。空欄はすべてのチャットが対象。1行にIDまたは@ユーザー名を1つ。</string>
+    <string name="InuMessageFilterChatsInfo">フィルターを適用するチャット。空欄はすべてのチャットが対象。1行にIDまたは@usernameを1つ。</string>
     <string name="InuMessageFilterSenders">送信者</string>
-    <string name="InuMessageFilterSendersInfo">フィルターを適用するメッセージの作成者(転送元を含む)。空欄は全員が対象。1行にIDまたは@ユーザー名を1つ。</string>
+    <string name="InuMessageFilterSendersInfo">フィルターを適用するメッセージの作成者(転送元を含む)。空欄は全員が対象。1行にIDまたは@usernameを1つ。</string>
     <string name="InuMessageFilterPick">リストから選択…</string>
     <string name="InuMessageFilterEditList">リストを編集…</string>
     <string name="InuMessageFilterAny">すべて</string>
@@ -794,7 +794,7 @@
     <string name="InuMessageFilterTypeForwardChannel">チャンネルの投稿</string>
     <string name="InuMessageFilterDelete">フィルターを削除</string>
     <string name="InuMessageFilterDeleteConfirm">このフィルターを削除しますか?</string>
-    <string name="InuMessageFilterTokensHint">1行にIDまたは@ユーザー名を1つ</string>
+    <string name="InuMessageFilterTokensHint">1行にIDまたは@usernameを1つ</string>
     <string name="InuMessageFilterTypesCount">%1$d 種類</string>
     <string name="InuHideMessages">メッセージを非表示にする</string>
     <string name="InuShowHiddenMessages">メッセージを表示する</string>

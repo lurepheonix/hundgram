@@ -196,9 +196,9 @@
     <string name="InuMessageFilterEnabled">Etkin</string>
     <string name="InuMessageFilterAction">Eylem</string>
     <string name="InuMessageFilterChats">Sohbetler</string>
-    <string name="InuMessageFilterChatsInfo">Filtrenin uygulanacağı sohbetler. Boşsa tüm sohbetler. Satır başına bir ID veya @kullanıcıadı.</string>
+    <string name="InuMessageFilterChatsInfo">Filtrenin uygulanacağı sohbetler. Boşsa tüm sohbetler. Satır başına bir ID veya @username.</string>
     <string name="InuMessageFilterSenders">Gönderenler</string>
-    <string name="InuMessageFilterSendersInfo">Yönlendirme kaynakları dahil, filtrenin uygulanacağı mesaj yazarları. Boşsa herkes. Satır başına bir ID veya @kullanıcıadı.</string>
+    <string name="InuMessageFilterSendersInfo">Yönlendirme kaynakları dahil, filtrenin uygulanacağı mesaj yazarları. Boşsa herkes. Satır başına bir ID veya @username.</string>
     <string name="InuMessageFilterPick">Listeden seç…</string>
     <string name="InuMessageFilterEditList">Listeyi düzenle…</string>
     <string name="InuMessageFilterAny">Tümü</string>
@@ -210,7 +210,7 @@
     <string name="InuMessageFilterTypeForwardChannel">Kanal gönderileri</string>
     <string name="InuMessageFilterDelete">Filtreyi sil</string>
     <string name="InuMessageFilterDeleteConfirm">Bu filtre silinsin mi?</string>
-    <string name="InuMessageFilterTokensHint">Satır başına bir ID veya @kullanıcıadı</string>
+    <string name="InuMessageFilterTokensHint">Satır başına bir ID veya @username</string>
     <string name="InuMessageFilterTypesCount">%1$d tür</string>
     <string name="InuHideMessages">Mesajları gizle</string>
     <string name="InuShowHiddenMessages">Mesajları göster</string>
@@ -648,7 +648,7 @@
     <string name="InuFormattingPopupDivider">——————</string>
     <string name="InuCut">Kes</string>
     <string name="InuCodeLanguage">Kod dili</string>
-    <string name="InuVersion">Hundgram v%1$s (%2$s tabanlı, derleme %3$s, Inugram v%4$s)</string>
+    <string name="InuVersion">Hundgram v%1$s (%2$s tabanlı, derleme %3$s, Inugram v%4$s, %5$s)</string>
 
     <string name="InuBuildFull">Eklentili</string>
     <string name="InuBuildPluginless">Eklentisiz</string>
@@ -738,7 +738,7 @@
     </plurals>
     <string name="InuBackupImportSheetApply">Evet, uygula</string>
     <string name="InuBackupImportSheetCancel">Hayır, olduğu gibi bırak</string>
-    <string name="InuCloudSync">Ayarları senkronize et</string>
+    <string name="InuCloudSync">Bulut senkronizasyonu</string>
     <string name="InuCloudSyncDesc">Hundgram ayarlarınızı Telegram bulutuna yedekleyin ve başka bir cihazda geri yükleyin.\n\n[CloudStorage API](https://core.telegram.org/bots/webapps#cloudstorage) kullanılır, verileriniz asla bizim sunucularımıza gönderilmez.</string>
 
     <string name="InuBackupSettings">Yedekle ve sıfırla</string>
