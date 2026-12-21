@@ -132,6 +132,7 @@
     <string name="InuHideBottomBarNonJoinedGroups">Non-joined groups</string>
     <string name="InuHideBottomBarReplies">Replies</string>
     <string name="InuHideBottomBarPinned">Pinned messages</string>
+    <string name="InuClassicChannelBottomBar">Classic channel bottom bar</string>
     <string name="InuHideBotSlash">Hide bot command menu button</string>
     <string name="InuHideBotSlashGroups">In group chats</string>
     <string name="InuHideBotSlashBots">In chats with bots</string>
@@ -261,6 +262,7 @@
     <string name="InuDisableBotDraftTop">Keep bot drafts at bottom</string>
     <string name="InuChatRememberAllReplies">Remember all clicked replies</string>
     <string name="InuSaveToSavedMessages">Save</string>
+    <string name="InuSaveToProfilePlaylist">Save to Profile playlist</string>
     <string name="InuHideSuggestions">Hide suggestions</string>
     <string name="InuHideSuggestionBirthdaySetup">Birthday setup</string>
     <string name="InuHideSuggestionBirthdayContacts">Contact birthday</string>

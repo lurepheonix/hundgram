@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: alina sireneva <alina@tei.pet>
+Date: Sat, 19 Dec 2026 02:56:44 +0400
+Subject: fix: reply in another chat erasing the target chat's draft
+
+---
+ .../main/java/org/telegram/ui/ChatActivity.java  | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+index 0000000..0000000 100644
+--- a/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
++++ b/TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java
+@@ -12049,9 +12049,6 @@ public class ChatActivity extends BaseFragment implements
+             protected void selectAnotherChat(boolean forward) {
+                 dismiss(false);
+                 if (messagePreviewParams != null) {
+-                    if (!forward) {
+-                        ignoreDraft = true;
+-                    }
+                     int hasPoll = 0;
+                     boolean hasInvoice = false;
+                     if (messagePreviewParams.forwardMessages != null) {
+@@ -36870,9 +36867,16 @@ public class ChatActivity extends BaseFragment implements
+                 if (presentFragment(chatActivity, true)) {
+                     if (fragment.isQuote && replyingMessageObject != null) {
+                         if (chatActivityEnterView != null && chatActivity.chatActivityEnterView != null) {
+-                            chatActivity.chatActivityEnterView.setFieldText(
+-                                chatActivityEnterView.getFieldText()
+-                            );
++                            final CharSequence inu_text = chatActivityEnterView.getFieldText();
++                            final boolean inu_moveText = inu_text != null && chatActivity.chatActivityEnterView.getFieldText() == null && !chatActivity.chatActivityEnterView.isRichDraftActive();
++                            if (inu_moveText) {
++                                chatActivity.chatActivityEnterView.setFieldText(inu_text);
++                            }
++                            if (pausedDraftSaved && (inu_text == null || inu_moveText)) {
++                                ignoreDraft = true;
++                                saveDraft();
++                                ignoreDraft = false;
++                            }
+                         }
+                         if (replyingQuoteGroup != null) {
+                             chatActivity.replyingQuoteGroup = replyingQuoteGroup;

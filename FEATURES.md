@@ -68,7 +68,7 @@ its own update channel, pointing at Hundgram releases.)
 - 🐶 old (pre-12.6) mention/reaction indicator
 - 🐶 toggleable scrim blur
 - toggle to disable glass glare
-- 🐶 reduce menu motion: skip context menu stagger and reaction bar slide-in/scale animations, plain popups instead of glass header menus
+- 🐶 reduce menu motion: skip context menu stagger and reaction bar slide-in/scale animations, plain popups instead of glass header menus, regular bulletins instead of pill-shaped ones for news actions
 - material 3:
   - switches
   - sliders
@@ -134,6 +134,7 @@ its own update channel, pointing at Hundgram releases.)
 - show a "Deleted message" placeholder for deleted messages
 - hide pinned panel
 - hide channel, group preview (🐶) and replies (🐶) bottom bar (mute/join/etc)
+- classic channel bottom bar (join/mute/unmute instead of the news menu), with "add to/remove from news" moved to the chat menu
 - send message to discussion group without joining
 - 🐶 member count on private invite sheets (instead of "private group/channel"; like tdesktop)
 - 🐶 search: media-type filters, combined sender + media filtering, and "show only matches"; filter menu rows have icons
@@ -159,6 +160,7 @@ its own update channel, pointing at Hundgram releases.)
 - per-message statistics from message menu
 - remove single message's file from cache from the message menu
 - "Repeat" in message menu - re-send the same message to the same chat
+- "Save to Profile" for music in message menu (off by default), grouped with "Save to Downloads" into a submenu when both are enabled
 - "Save to Downloads" for stickers & custom emoji (both in chat and in egs/sheets)
 - "Save to Gallery" / "Save to Downloads" for not yet downloaded media (downloads first, also in albums and selection mode; documents no longer need a second attempt)
 - "Send without pack" in the sticker preview menu: re-uploads the sticker (once, later sends reuse the upload) so it arrives without a link to its pack
@@ -189,6 +191,7 @@ its own update channel, pointing at Hundgram releases.)
 - three-dot menu in shared media selection mode (save, gallery, no-quote forward, plugin actions)
 - in-place message translation, with optional web preview translation, original-text appending and on-device source-language auto-detection (hides Translate when already in your language)
 - instant view pages translator
+- translate button on the "What's new" page
 - show original time/date in the forwarded header, with regular, icon-only label, and compact one-line modes
 - show forward count next to the view count on channel posts
 - long-tap forward bar (above input) to cycle between regular / without sender / without caption
@@ -324,7 +327,7 @@ its own update channel, pointing at Hundgram releases.)
 - disable notification bubbles
 - disable volume keys playing visible video with sound in chat
 - disable quick share (long-tap share button → send to frequent contact without confirmation)
-- disable auto-play when opening the pinned music player on a profile
+- disable auto-play when opening the pinned music player on a profile; whatever is already playing keeps going until you play something from the profile playlist
 
 
 ## 🐶 bugfixes (vs stock)
@@ -358,6 +361,7 @@ its own update channel, pointing at Hundgram releases.)
 - high-quality photo cropping in PhotoViewer (crop *before* downscaling)
 - drawings on HD photos no longer shrink the photo into a corner on low-end devices (the low-memory downscale path leaves a bogus bitmap density that the canvas then scaled by)
 - drawings and text on photos sent in HD no longer get blurry (the paint layer was saved at SD size and upscaled)
+- HD chip staying on photos after deselecting them in the attach menu
 - sticker creator output sent as photo when high-quality default is on
 - sticker-pack Edit button no longer ignores slower taps or inherits the recent-stickers Create button's long-press action
 - sticker editor send/favorites menu uses the editor's dark background instead of the app's light theme; other scrim menus also respect their local theme
@@ -484,6 +488,15 @@ its own update channel, pointing at Hundgram releases.)
 - heads-up notifications show only the new message instead of the whole group, on the correct channel (Private Chats/Groups/Channels) instead of "Internal notifications" (visible since android 16 forced grouping)
 - fix npe checking admin/owner when channel admins not yet loaded
 - comments/topic thread restored as plain group chat after activity recreation
+- no message animations in a chat restored after activity recreation
+- bulletins on the chats screen showing behind the keyboard while searching
+- keyboard closing when selecting chats in search results
+- alert dialog backdrop flashing darker while opening and closing on Android 17
+- playing round video staying in place while the messages stretch on overscroll
+- round video playing as a black circle and never ending when the floating player had just handed it over to the chat
+- converted videos failing to send (and to resend) when they come out much larger than estimated
+- estimated size of converted videos not including the audio
+- archived secret chats still showing (and counting as unread) in folders that exclude archived chats
 - phantom message selection after back-gesture swipe over a reply header (leaked long-press timer)
 - fix deeplinking to a non-primary album member sometimes mis-anchoring
 - a bunch of stock memory/resource leaks (incl. `NativeByteBuffer` wrapper pool growing unbounded on write-heavy threads, reply-line sticker emoji never detaching and pinning closed chats via the global emoji cache, story viewer input/mention observers, `BotLocation` caching an activity context, saved messages tag hint timers re-posting forever after the chat is closed, detached/measuring message cells registering animated emoji in the global cache, instant view sheets never unregistering their observers)
@@ -495,6 +508,8 @@ its own update channel, pointing at Hundgram releases.)
 - notifications for chats read on another device no longer linger forever when the app process was killed in between (stock only tracked posted notifications in memory)
 - more stale notification fixes: reaction, "scheduled message sent", story and forum-topic notifications now clear when read/seen on another device while the app is connected (stock only cleared these via FCM pushes, which aren't delivered to online sessions, or on opening the chat locally); notification refresh is no longer skipped when unread counts happen to stay equal (forums, communities, muted chats)
 - unchanged notifications are no longer re-posted on every update (stock re-notifies every chat each time anything changes, making notification bridges like Mi Fitness re-forward the whole stack to the wearable)
+- new messages no longer go without a heads-up/sound when they arrive right after a reaction from the same chat, or when another chat gets read while the alert is still pending
+- notifications restored after an app restart show the newest unread message instead of the oldest one (or an older reaction)
 - notification avatars no longer go missing after the system evicts them from cache: a missing avatar is downloaded and the notification updated silently once it arrives
 - crash long-pressing a sticker set while off-screen rows are cached (reorder update bound null item on cached/hidden holders)
 - crash cutting out a sticker after the photo editor recycled the source image mid-segmentation
@@ -502,7 +517,13 @@ its own update channel, pointing at Hundgram releases.)
 - crash after transferring channel ownership (admin sort comparator overflowed on 64-bit peer ids)
 - chat drifting a few px off the input when hiding the keyboard while a message animation runs (aosp recyclerview bug: end-anchored padding delta applied twice across pre+post layout)
 - crash expanding/loading more votes in poll results (sections adapter diffed against an empty hash list on the first update, re-inserting every already-laid-out item)
+- native crash in live captions when quickly swiping through videos (audio was read straight into a codec buffer that could get unmapped mid-read)
 - crash tapping the story privacy badge on a story from a user with no first name (e.g. deleted account)
+- crash in the story viewer when the next page of hashtag/location story search results loads (pager shared the list's live data, so it grew without being notified)
+- sent message staying unread in the open chat when it was read before the server confirmed the send
+- "reply in another chat" erasing the draft in the target chat, or in the source chat when no chat was picked
+- play icon on videos that a tap would only download, when streaming is disabled in data settings
+- reactions sticking out of the bubble on your own forwarded music with a caption
 - chat wallpaper stuck as a smeared/see-through dark-theme pattern after the system theme flipped while the app was in the background or killed (a pending wallpaper load for the old theme committed after the new theme's load, which then kept it)
 - expanded story reactions no longer remain above the app after dismissing the reply keyboard with the system back gesture
 - stop spamming doomed admin-list requests (`COMMUNITY_FILTER_INVALID`) on every open of a community you're not an admin of

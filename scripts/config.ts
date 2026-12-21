@@ -52,6 +52,10 @@ export const submodulePatches: SubmodulePatch[] = [
     submodule: 'TMessagesProj_Modules/media',
     patch: join(rootDir, 'patches-native/media-format-document-id.patch'),
   },
+  {
+    submodule: 'TMessagesProj/jni/tgcalls',
+    patch: join(rootDir, 'patches-native/tgcalls-jni-ref-leaks.patch'),
+  },
 ]
 
 export interface VendoredCrate {
